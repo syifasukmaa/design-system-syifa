@@ -52,8 +52,24 @@ for (const dir of svelteDirs) {
   for (const file of readdirSync(resolve(root, dir)).filter((f) => f.endsWith(".svelte"))) {
     const content = read(`${dir}/${file}`);
     assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(content), `${dir}/${file}: ditemukan warna hex langsung`);
+    assert.ok(!/\b(shadcn|ant design|primevue|nuxt ui)\b/i.test(content), `${dir}/${file}: penyebutan referensi luar masih tampil di UI`);
+    const lines = content.split("\n").length;
+    assert.ok(lines <= 700, `${dir}/${file}: melebihi batas 700 baris (${lines} baris)`);
   }
 }
+
+for (const dir of ["src/lib", "scripts"]) {
+  for (const file of readdirSync(resolve(root, dir)).filter((f) => /\.(?:js|mjs)$/.test(f))) {
+    const content = read(`${dir}/${file}`);
+    const lines = content.split("\n").length;
+    assert.ok(lines <= 700, `${dir}/${file}: melebihi batas 700 baris (${lines} baris)`);
+    if (dir === "src/lib") {
+      assert.ok(!/\b(shadcn|ant design|primevue|nuxt ui)\b/i.test(content), `${dir}/${file}: penyebutan referensi luar masih tampil`);
+    }
+  }
+}
+
+assert.ok(existsSync(resolve(dist, "assets/logo_syifa.png")), "dist/assets/logo_syifa.png tidak ditemukan");
 
 const iconsSource = read("src/lib/icons.js");
 const iconCount = (iconsSource.match(/\{\s*name:\s*"/g) || []).length;

@@ -9,7 +9,7 @@
 <PageHeading
   eyebrow="Mulai"
   title="Satu Design System untuk semua proyek Anda."
-  summary="66 komponen Svelte 5 + Tailwind CSS v4, 64 ikon SVG, 4 preset gaya (Shadcn, Ant Design, PrimeVue, Nuxt UI), dan 3 tema proyek nyata (Portofolio Astro, Super Backoffice, Qori Tilawah)."
+  summary="66 komponen Svelte 5 + Tailwind CSS v4, 62 ikon SVG, 5 tipe gaya komponen (termasuk Drop Shadow & Tanpa Border), dan 3 tema proyek (Portofolio Astro, Super Backoffice, Qori Tilawah)."
 />
 
 <div class="mt-9 grid gap-4 md:grid-cols-3">
@@ -21,7 +21,7 @@
     <span class="text-sm font-bold text-brand">01 · 66 Komponen</span>
     <h2 class="mt-3 text-lg font-bold">Pilih & bandingkan gaya</h2>
     <p class="mt-2 text-sm leading-7 text-muted-foreground">
-      Setiap komponen mendukung preset Shadcn, Ant Design, PrimeVue, dan Nuxt UI.
+      Setiap komponen menyediakan pilihan Minimal, Drop Shadow, Tanpa Border, Terstruktur, dan Outline Ring.
     </p>
   </a>
   <a

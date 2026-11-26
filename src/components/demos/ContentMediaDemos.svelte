@@ -2,7 +2,7 @@
   import Icon from "../ui/Icon.svelte";
   import { getPreset } from "../../lib/variants.js";
 
-  let { slug, preset = "shadcn" } = $props();
+  let { slug, preset = "minimal" } = $props();
   let p = $derived(getPreset(preset));
 
   let copiedSnippet = $state(false);

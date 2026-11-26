@@ -2,7 +2,7 @@
   import Icon from "../ui/Icon.svelte";
   import { getPreset } from "../../lib/variants.js";
 
-  let { slug, preset = "shadcn" } = $props();
+  let { slug, preset = "minimal" } = $props();
   let p = $derived(getPreset(preset));
 
   // Select
@@ -17,7 +17,7 @@
   let comboQuery = $state("");
   let comboSelected = $state("Svelte 5");
   let comboOpen = $state(false);
-  const frameworks = ["Svelte 5", "Astro", "React", "Vue", "Nuxt", "Tailwind CSS v4"];
+  const frameworks = ["Svelte 5", "Astro", "React", "Vue", "Tailwind CSS v4"];
   let filteredFrameworks = $derived(
     frameworks.filter((f) => f.toLowerCase().includes(comboQuery.toLowerCase()))
   );
@@ -26,26 +26,55 @@
   let cmdQuery = $state("");
   let cmdResult = $state("Ketik kata kunci untuk menyaring perintah.");
   const commands = [
-    { group: "Navigasi", label: "Buka komponen Button", shortcut: "G B" },
-    { group: "Navigasi", label: "Buka halaman Ikon", shortcut: "G I" },
-    { group: "Tema", label: "Pakai tema Kantor", shortcut: "T K" },
-    { group: "Tema", label: "Pakai tema Qori Tilawah", shortcut: "T Q" },
+    { label: "Buka komponen Button", shortcut: "G B" },
+    { label: "Buka halaman Ikon", shortcut: "G I" },
+    { label: "Pakai tema Kantor", shortcut: "T K" },
+    { label: "Pakai tema Qori Tilawah", shortcut: "T Q" },
   ];
   let filteredCommands = $derived(
     commands.filter((c) => c.label.toLowerCase().includes(cmdQuery.toLowerCase()))
   );
 
-  // Calendar & Date Picker
-  let selectedDay = $state(18);
+  // Calendar & Date Picker (Month + Year + Prev/Next)
+  const MONTHS = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+  ];
+  const YEARS = Array.from({ length: 16 }, (_, i) => 2020 + i);
+  let calMonth = $state(10); // November (0-indexed)
+  let calYear = $state(2026);
+  let selectedDay = $state(26);
   let pickerOpen = $state(false);
-  const days = Array.from({ length: 30 }, (_, i) => i + 1);
+
+  let daysInMonth = $derived(new Date(calYear, calMonth + 1, 0).getDate());
+  let startOffset = $derived((new Date(calYear, calMonth, 1).getDay() + 6) % 7);
+  let dayCells = $derived(Array.from({ length: daysInMonth }, (_, i) => i + 1));
+  let safeSelectedDay = $derived(Math.min(selectedDay, daysInMonth));
+
+  function prevMonth() {
+    if (calMonth === 0) {
+      calMonth = 11;
+      calYear = Math.max(2020, calYear - 1);
+    } else {
+      calMonth -= 1;
+    }
+  }
+
+  function nextMonth() {
+    if (calMonth === 11) {
+      calMonth = 0;
+      calYear = Math.min(2035, calYear + 1);
+    } else {
+      calMonth += 1;
+    }
+  }
 
   // Questionnaire
   let step = $state(0);
-  let answers = $state({ project: "Dashboard Kantor", preset: "Ant Design" });
+  let answers = $state({ project: "Dashboard Kantor", preset: "Terstruktur" });
   const questions = [
     { key: "project", title: "Jenis proyek yang sedang dibangun?", options: ["Portofolio Pribadi", "Dashboard Kantor", "Landing Page Layanan"] },
-    { key: "preset", title: "Gaya komponen yang diinginkan?", options: ["Shadcn", "Ant Design", "PrimeVue", "Nuxt UI"] },
+    { key: "preset", title: "Tipe gaya komponen yang diinginkan?", options: ["Minimal", "Drop Shadow", "Tanpa Border", "Terstruktur"] },
   ];
 </script>
 
@@ -75,9 +104,7 @@
               }}
             >
               <span>{opt}</span>
-              {#if selectedTheme === opt}
-                <Icon name="check" size={16} />
-              {/if}
+              {#if selectedTheme === opt}<Icon name="check" size={16} />{/if}
             </button>
           </li>
         {/each}
@@ -162,21 +189,61 @@
   </div>
 
 {:else if slug === "calendar"}
-  <div class="max-w-xs {p.panel} p-4">
-    <div class="mb-3 flex items-center justify-between">
-      <span class="text-sm font-bold text-foreground">November 2026</span>
-      <span class="text-xs text-muted-foreground">Tgl {selectedDay}</span>
+  <div class="max-w-sm {p.panel} p-4">
+    <div class="mb-3 flex items-center justify-between gap-2">
+      <button
+        type="button"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
+        aria-label="Bulan sebelumnya"
+        onclick={prevMonth}
+      >
+        <Icon name="chevron-left" size={18} />
+      </button>
+
+      <div class="flex min-w-0 flex-1 items-center justify-center gap-1.5">
+        <select
+          aria-label="Pilih bulan"
+          class="min-h-10 min-w-0 rounded-md border border-border bg-background px-2 text-xs font-semibold text-foreground"
+          bind:value={calMonth}
+        >
+          {#each MONTHS as m, idx}
+            <option value={idx}>{m}</option>
+          {/each}
+        </select>
+        <select
+          aria-label="Pilih tahun"
+          class="min-h-10 rounded-md border border-border bg-background px-2 text-xs font-semibold tabular-nums text-foreground"
+          bind:value={calYear}
+        >
+          {#each YEARS as y}
+            <option value={y}>{y}</option>
+          {/each}
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
+        aria-label="Bulan berikutnya"
+        onclick={nextMonth}
+      >
+        <Icon name="chevron-right" size={18} />
+      </button>
     </div>
+
     <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-muted-foreground">
       {#each ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"] as d}
         <span class="py-1">{d}</span>
       {/each}
     </div>
     <div class="mt-1 grid grid-cols-7 gap-1">
-      {#each days as day}
+      {#each Array(startOffset) as _}
+        <span aria-hidden="true"></span>
+      {/each}
+      {#each dayCells as day}
         <button
           type="button"
-          class="h-9 rounded-md text-xs font-medium tabular-nums {selectedDay === day
+          class="h-9 rounded-md text-xs font-medium tabular-nums {safeSelectedDay === day
             ? 'bg-primary font-bold text-primary-foreground'
             : 'text-foreground hover:bg-muted'}"
           onclick={() => (selectedDay = day)}
@@ -185,10 +252,13 @@
         </button>
       {/each}
     </div>
+    <p class="mt-3 border-t border-border pt-2.5 text-xs text-muted-foreground" role="status" aria-live="polite">
+      Tanggal terpilih: <strong class="text-foreground">{safeSelectedDay} {MONTHS[calMonth]} {calYear}</strong>
+    </p>
   </div>
 
 {:else if slug === "date-picker"}
-  <div class="grid max-w-xs gap-2">
+  <div class="grid max-w-sm gap-2">
     <button
       type="button"
       class="flex items-center justify-between gap-2 {p.input}"
@@ -196,17 +266,44 @@
     >
       <span class="inline-flex items-center gap-2">
         <Icon name="calendar" size={16} />
-        <span>{selectedDay} November 2026</span>
+        <span>{safeSelectedDay} {MONTHS[calMonth]} {calYear}</span>
       </span>
       <Icon name="chevron-down" size={16} />
     </button>
     {#if pickerOpen}
-      <div class="{p.panel} p-3 shadow-lg">
+      <div class="{p.panel} p-4 shadow-lg">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            class="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background hover:bg-muted"
+            aria-label="Bulan sebelumnya"
+            onclick={prevMonth}
+          >
+            <Icon name="chevron-left" size={16} />
+          </button>
+          <div class="flex gap-1.5">
+            <select aria-label="Pilih bulan" class="min-h-9 rounded-md border border-border bg-background px-2 text-xs font-semibold" bind:value={calMonth}>
+              {#each MONTHS as m, idx}<option value={idx}>{m}</option>{/each}
+            </select>
+            <select aria-label="Pilih tahun" class="min-h-9 rounded-md border border-border bg-background px-2 text-xs font-semibold tabular-nums" bind:value={calYear}>
+              {#each YEARS as y}<option value={y}>{y}</option>{/each}
+            </select>
+          </div>
+          <button
+            type="button"
+            class="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background hover:bg-muted"
+            aria-label="Bulan berikutnya"
+            onclick={nextMonth}
+          >
+            <Icon name="chevron-right" size={16} />
+          </button>
+        </div>
         <div class="grid grid-cols-7 gap-1">
-          {#each days as day}
+          {#each Array(startOffset) as _}<span aria-hidden="true"></span>{/each}
+          {#each dayCells as day}
             <button
               type="button"
-              class="h-9 rounded-md text-xs font-medium tabular-nums {selectedDay === day
+              class="h-9 rounded-md text-xs font-medium tabular-nums {safeSelectedDay === day
                 ? 'bg-primary font-bold text-primary-foreground'
                 : 'text-foreground hover:bg-muted'}"
               onclick={() => {
@@ -244,12 +341,7 @@
       {/each}
     </div>
     <div class="mt-5 flex items-center justify-between gap-3">
-      <button
-        type="button"
-        class={p.btnOutline}
-        disabled={step === 0}
-        onclick={() => (step = Math.max(0, step - 1))}
-      >
+      <button type="button" class={p.btnOutline} disabled={step === 0} onclick={() => (step = Math.max(0, step - 1))}>
         Kembali
       </button>
       {#if step < questions.length - 1}

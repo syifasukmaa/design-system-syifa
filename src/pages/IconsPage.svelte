@@ -35,7 +35,7 @@
 <PageHeading
   eyebrow="Ikon"
   title="Koleksi Ikon SVG Syifa."
-  summary="60+ ikon antarmuka ringan tanpa dependensi eksternal, terinspirasi dari Shadcn, Ant Design, PrimeVue, dan Nuxt UI. Warna ikon otomatis mengikuti tema aktif."
+  summary="60+ ikon antarmuka ringan tanpa dependensi eksternal dengan gaya seragam khas Syifa. Warna ikon otomatis mengikuti tema aktif."
 />
 
 <div class="mt-8 grid gap-4 rounded-xl border border-border bg-card p-5">

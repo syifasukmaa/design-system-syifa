@@ -2,7 +2,7 @@
   import Icon from "../ui/Icon.svelte";
   import { getPreset } from "../../lib/variants.js";
 
-  let { slug, preset = "shadcn" } = $props();
+  let { slug, preset = "minimal" } = $props();
   let p = $derived(getPreset(preset));
 
   // Toast
@@ -21,10 +21,10 @@
   let tableSearch = $state("");
   let sortAsc = $state(true);
   const allRows = [
-    { name: "Portofolio Astro", preset: "Shadcn", status: "Aktif", pages: 8 },
-    { name: "Super Backoffice", preset: "Ant Design", status: "Aktif", pages: 24 },
-    { name: "Qori Tilawah", preset: "PrimeVue", status: "Aktif", pages: 6 },
-    { name: "Dokumentasi Internal", preset: "Nuxt UI", status: "Draf", pages: 12 },
+    { name: "Portofolio Astro", preset: "Minimal", status: "Aktif", pages: 8 },
+    { name: "Super Backoffice", preset: "Terstruktur", status: "Aktif", pages: 24 },
+    { name: "Qori Tilawah", preset: "Drop Shadow", status: "Aktif", pages: 6 },
+    { name: "Dokumentasi Internal", preset: "Outline Ring", status: "Draf", pages: 12 },
   ];
   let filteredRows = $derived(
     allRows

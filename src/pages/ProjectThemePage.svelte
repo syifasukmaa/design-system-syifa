@@ -14,8 +14,8 @@
       summary:
         "Mengambil palet BlueGrey dan Ocean Blue serta tipografi DM Sans, Poppins, dan JetBrains Mono dari situs portofolio Astro Anda.",
       fonts: "Display: Poppins · Body: DM Sans · Mono: JetBrains Mono",
-      recommendedPreset: "shadcn",
-      recommendedPresetLabel: "Shadcn / Nuxt UI",
+      recommendedPreset: "minimal",
+      recommendedPresetLabel: "Minimal / Tanpa Border",
       file: "portofolio.css",
       css: portofolioCss,
       swatches: [
@@ -30,8 +30,8 @@
       summary:
         "Mengambil palet bersih putih/navy dengan aksen Teal dan tipografi Montserrat dari aplikasi Super Backoffice Anda.",
       fonts: "Display & Body: Montserrat · Mono: JetBrains Mono",
-      recommendedPreset: "antd",
-      recommendedPresetLabel: "Ant Design",
+      recommendedPreset: "compact",
+      recommendedPresetLabel: "Terstruktur",
       file: "kantor.css",
       css: kantorCss,
       swatches: [
@@ -46,8 +46,8 @@
       summary:
         "Memadukan krem hangat, marun, amber, serta tipografi Playfair Display dan Plus Jakarta Sans dari landing page Qori Tilawah.",
       fonts: "Display: Playfair Display · Body: Plus Jakarta Sans · Mono: JetBrains Mono",
-      recommendedPreset: "primevue",
-      recommendedPresetLabel: "PrimeVue",
+      recommendedPreset: "elevated",
+      recommendedPresetLabel: "Drop Shadow",
       file: "qori-tilawah.css",
       css: qoriCss,
       swatches: [

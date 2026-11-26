@@ -2,13 +2,13 @@
   import Icon from "../ui/Icon.svelte";
   import { getPreset } from "../../lib/variants.js";
 
-  let { slug, preset = "shadcn" } = $props();
+  let { slug, preset = "minimal" } = $props();
   let p = $derived(getPreset(preset));
 
   let messages = $state([
     { id: 1, sender: "sistem", text: "Tema Kantor (Super Backoffice) berhasil dimuat." },
-    { id: 2, sender: "pengguna", text: "Terapkan preset Ant Design untuk tabel data." },
-    { id: 3, sender: "sistem", text: "Preset Ant Design aktif pada seluruh pratinjau komponen." },
+    { id: 2, sender: "pengguna", text: "Terapkan gaya Terstruktur untuk tabel data." },
+    { id: 3, sender: "sistem", text: "Gaya Terstruktur aktif pada seluruh pratinjau komponen." },
   ]);
   let scrollerEl = $state();
   function addMessage() {

@@ -2,7 +2,7 @@
   import Icon from "../ui/Icon.svelte";
   import { getPreset } from "../../lib/variants.js";
 
-  let { slug, preset = "shadcn" } = $props();
+  let { slug, preset = "minimal" } = $props();
   let p = $derived(getPreset(preset));
 
   // Collapsible
@@ -33,11 +33,11 @@
     </details>
     <details class="group {p.card} p-4 text-foreground">
       <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-        <span>Bagaimana memilih gaya Shadcn, Ant Design, PrimeVue, atau Nuxt UI?</span>
+        <span>Bagaimana memilih tipe gaya komponen untuk tiap proyek?</span>
         <Icon name="chevron-down" size={18} class="shrink-0 text-brand transition-transform group-open:rotate-180" />
       </summary>
       <p class="mt-2 border-t border-border pt-3 text-sm leading-7 text-muted-foreground">
-        Gunakan pemilih preset di bagian atas halaman komponen untuk membandingkan tampilan sebelum menyalin kode.
+        Gunakan pemilih gaya (Minimal, Drop Shadow, Tanpa Border, Terstruktur, Outline Ring) di bagian atas halaman untuk membandingkan tampilan sebelum menyalin kode.
       </p>
     </details>
   </div>
@@ -67,18 +67,35 @@
 
 {:else if slug === "card"}
   <div class="grid gap-4 md:grid-cols-2">
-    <article class="{p.card} p-5">
-      <p class="text-xs font-bold uppercase tracking-widest text-brand">Kartu Dasar</p>
-      <h3 class="mt-2 font-display text-xl font-bold text-foreground">Satu bahasa visual</h3>
-      <p class="mt-2 text-sm leading-7 text-muted-foreground">
-        Struktur kartu tetap konsisten lintas proyek, sementara warna dan font mengikuti tema aktif.
+    <article class="rounded-lg border border-border bg-card p-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand">Card Dengan Border</p>
+      <h3 class="mt-2 font-display text-lg font-bold text-foreground">Tegas & Terstruktur</h3>
+      <p class="mt-2 text-sm leading-6 text-muted-foreground">
+        Memakai garis tepi semantik untuk memisahkan konten secara jelas pada latar terang maupun gelap.
       </p>
     </article>
+
+    <article class="rounded-xl bg-card p-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand">Card Tanpa Border</p>
+      <h3 class="mt-2 font-display text-lg font-bold text-foreground">Bersih & Ringan</h3>
+      <p class="mt-2 text-sm leading-6 text-muted-foreground">
+        Tanpa garis tepi; mengandalkan perbedaan warna permukaan kartu dengan latar belakang.
+      </p>
+    </article>
+
+    <article class="rounded-xl bg-card p-5 shadow-lg">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand">Card Drop Shadow</p>
+      <h3 class="mt-2 font-display text-lg font-bold text-foreground">Melayang (Elevated)</h3>
+      <p class="mt-2 text-sm leading-6 text-muted-foreground">
+        Bayangan lembut mengangkat kartu dari latar belakang, cocok untuk kartu sorotan atau paket layanan.
+      </p>
+    </article>
+
     <article class="{p.card} p-5">
-      <p class="text-xs font-semibold text-muted-foreground">Kartu Metrik</p>
+      <p class="text-xs font-semibold text-muted-foreground">Card Metrik ({p.label})</p>
       <p class="mt-3 font-display text-3xl font-bold tabular-nums text-foreground">66</p>
-      <p class="mt-1 text-xs text-muted-foreground">Komponen siap pakai untuk Svelte 5 + Tailwind v4.</p>
-      <div class="mt-4 border-t border-border pt-3 text-xs font-semibold text-brand">4 preset gaya tersedia</div>
+      <p class="mt-1 text-xs text-muted-foreground">Mengikuti tipe gaya aktif yang sedang dipilih di atas.</p>
+      <div class="mt-4 border-t border-border pt-3 text-xs font-semibold text-brand">5 tipe gaya tersedia</div>
     </article>
   </div>
 

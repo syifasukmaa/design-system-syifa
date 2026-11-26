@@ -2,7 +2,7 @@
   import Icon from "../ui/Icon.svelte";
   import { getPreset } from "../../lib/variants.js";
 
-  let { slug, preset = "shadcn" } = $props();
+  let { slug, preset = "minimal" } = $props();
   let p = $derived(getPreset(preset));
 
   // Button
@@ -230,7 +230,7 @@
     <div class="{p.card} p-5">
       {#if navSection === "produk"}
         <p class="font-semibold text-foreground">Katalog Komponen</p>
-        <p class="mt-1 text-sm text-muted-foreground">Pilih preset Shadcn, Ant Design, PrimeVue, atau Nuxt UI sesuai kebutuhan proyek.</p>
+        <p class="mt-1 text-sm text-muted-foreground">Pilih gaya Minimal, Drop Shadow, Tanpa Border, Terstruktur, atau Outline Ring sesuai kebutuhan proyek.</p>
       {:else if navSection === "tema"}
         <p class="font-semibold text-foreground">Sistem Tema Proyek</p>
         <p class="mt-1 text-sm text-muted-foreground">Satu komponen yang sama otomatis menyesuaikan warna dan font proyek tujuan.</p>

@@ -1,20 +1,20 @@
 export const STYLE_PRESETS = [
   {
-    id: "shadcn",
-    label: "Shadcn",
-    tagline: "Minimalis, border tegas, netral bersih",
-    recommendedFor: "Portofolio & aplikasi modern",
+    id: "minimal",
+    label: "Minimal",
+    tagline: "Border tegas dan bersih, cocok untuk sebagian besar halaman",
+    recommendedFor: "Portofolio & aplikasi umum",
     control: "rounded-md border border-border",
     card: "rounded-lg border border-border bg-card",
     panel: "rounded-xl border border-border bg-card",
     btnPrimary:
-      "min-h-11 rounded-md bg-primary px-4 font-semibold text-primary-foreground hover:brightness-95 transition-colors",
+      "min-h-11 rounded-md bg-primary px-4 font-semibold text-primary-foreground hover:brightness-95 active:scale-[0.98] transition-all",
     btnSecondary:
-      "min-h-11 rounded-md bg-brand-strong px-4 font-semibold text-brand-strong-foreground hover:brightness-110 transition-colors",
+      "min-h-11 rounded-md bg-brand-strong px-4 font-semibold text-brand-strong-foreground hover:brightness-110 active:scale-[0.98] transition-all",
     btnOutline:
-      "min-h-11 rounded-md border border-border bg-card px-4 font-semibold text-foreground hover:bg-muted transition-colors",
+      "min-h-11 rounded-md border border-border bg-card px-4 font-semibold text-foreground hover:bg-muted active:scale-[0.98] transition-all",
     btnGhost:
-      "min-h-11 rounded-md px-4 font-medium text-foreground hover:bg-muted transition-colors",
+      "min-h-11 rounded-md px-4 font-medium text-foreground hover:bg-muted active:scale-[0.98] transition-all",
     input:
       "min-h-11 w-full rounded-md border border-border bg-card px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
     badge: "rounded-md px-2.5 py-1 text-xs font-semibold",
@@ -23,21 +23,67 @@ export const STYLE_PRESETS = [
     tabIdle: "rounded text-muted-foreground hover:text-foreground",
   },
   {
-    id: "antd",
-    label: "Ant Design",
-    tagline: "Terstruktur, kompak, bergaya enterprise",
-    recommendedFor: "Super Backoffice & dashboard data",
+    id: "elevated",
+    label: "Drop Shadow",
+    tagline: "Bayangan lembut melayang untuk menonjolkan kartu, tombol, dan input",
+    recommendedFor: "Landing page & kartu sorotan",
+    control: "rounded-lg border border-border/60 shadow-md",
+    card: "rounded-xl border border-border/50 bg-card shadow-lg",
+    panel: "rounded-xl border border-border/50 bg-card shadow-xl",
+    btnPrimary:
+      "min-h-11 rounded-lg bg-primary px-5 font-semibold text-primary-foreground shadow-md hover:shadow-lg hover:brightness-95 active:scale-[0.98] transition-all",
+    btnSecondary:
+      "min-h-11 rounded-lg bg-brand-strong px-5 font-semibold text-brand-strong-foreground shadow-md hover:shadow-lg hover:brightness-110 active:scale-[0.98] transition-all",
+    btnOutline:
+      "min-h-11 rounded-lg border border-border/60 bg-card px-5 font-semibold text-foreground shadow-md hover:shadow-lg hover:bg-muted active:scale-[0.98] transition-all",
+    btnGhost:
+      "min-h-11 rounded-lg bg-card px-5 font-semibold text-foreground shadow-sm hover:shadow-md hover:bg-muted active:scale-[0.98] transition-all",
+    input:
+      "min-h-11 w-full rounded-lg border border-border/60 bg-card px-4 text-sm text-foreground shadow-md placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    badge: "rounded-lg px-3 py-1 text-xs font-bold shadow-sm",
+    tabList: "inline-flex rounded-lg bg-card p-1.5 shadow-md gap-1",
+    tabActive: "rounded-md bg-brand-strong text-brand-strong-foreground font-semibold shadow-sm",
+    tabIdle: "rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
+  },
+  {
+    id: "soft",
+    label: "Tanpa Border",
+    tagline: "Permukaan lembut tanpa garis tepi, membedakan hirarki lewat warna",
+    recommendedFor: "Antarmuka modern & ruang baca bersih",
+    control: "rounded-lg bg-card",
+    card: "rounded-xl bg-card",
+    panel: "rounded-xl bg-card shadow-sm",
+    btnPrimary:
+      "min-h-11 rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:brightness-95 active:scale-[0.98] transition-all",
+    btnSecondary:
+      "min-h-11 rounded-lg bg-accent px-5 font-semibold text-accent-foreground hover:brightness-95 active:scale-[0.98] transition-all",
+    btnOutline:
+      "min-h-11 rounded-lg bg-card px-5 font-semibold text-foreground hover:bg-background active:scale-[0.98] transition-all",
+    btnGhost:
+      "min-h-11 rounded-lg px-4 font-medium text-muted-foreground hover:bg-card hover:text-foreground active:scale-[0.98] transition-all",
+    input:
+      "min-h-11 w-full rounded-lg bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    badge: "rounded-md px-2.5 py-1 text-xs font-semibold",
+    tabList: "inline-flex rounded-lg bg-card p-1 gap-1",
+    tabActive: "rounded-md bg-accent text-accent-foreground font-semibold",
+    tabIdle: "rounded-md text-muted-foreground hover:text-foreground",
+  },
+  {
+    id: "compact",
+    label: "Terstruktur",
+    tagline: "Sudut lebih tegas dan kompak untuk formulir atau tabel padat",
+    recommendedFor: "Super Backoffice & dashboard operasional",
     control: "rounded border border-border",
     card: "rounded-md border border-border bg-card",
     panel: "rounded-lg border border-border bg-card",
     btnPrimary:
-      "min-h-11 rounded bg-primary px-4 font-semibold text-primary-foreground shadow-xs hover:brightness-95 transition-colors",
+      "min-h-11 rounded bg-primary px-4 font-semibold text-primary-foreground shadow-xs hover:brightness-95 active:scale-[0.98] transition-all",
     btnSecondary:
-      "min-h-11 rounded bg-brand-strong px-4 font-semibold text-brand-strong-foreground shadow-xs hover:brightness-110 transition-colors",
+      "min-h-11 rounded bg-brand-strong px-4 font-semibold text-brand-strong-foreground shadow-xs hover:brightness-110 active:scale-[0.98] transition-all",
     btnOutline:
-      "min-h-11 rounded border border-border bg-card px-4 font-medium text-foreground hover:border-brand hover:text-brand transition-colors",
+      "min-h-11 rounded border border-border bg-card px-4 font-medium text-foreground hover:border-brand hover:text-brand active:scale-[0.98] transition-all",
     btnGhost:
-      "min-h-11 rounded border border-dashed border-border px-4 font-medium text-foreground hover:border-brand hover:text-brand transition-colors",
+      "min-h-11 rounded border border-dashed border-border px-4 font-medium text-foreground hover:border-brand hover:text-brand active:scale-[0.98] transition-all",
     input:
       "min-h-11 w-full rounded border border-border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-brand focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-ring",
     badge: "rounded px-2 py-0.5 text-xs font-medium border border-border",
@@ -46,44 +92,21 @@ export const STYLE_PRESETS = [
     tabIdle: "text-muted-foreground hover:text-foreground pb-2.5",
   },
   {
-    id: "primevue",
-    label: "PrimeVue",
-    tagline: "Permukaan bertingkat, aksen lembut, ramah sentuh",
-    recommendedFor: "Portal layanan & landing interaktif",
-    control: "rounded-lg border border-border shadow-xs",
-    card: "rounded-xl border border-border bg-card shadow-sm",
-    panel: "rounded-xl border border-border bg-card shadow-md",
-    btnPrimary:
-      "min-h-11 rounded-lg bg-primary px-5 font-semibold text-primary-foreground shadow-sm hover:brightness-95 transition-all",
-    btnSecondary:
-      "min-h-11 rounded-lg bg-brand-strong px-5 font-semibold text-brand-strong-foreground shadow-sm hover:brightness-110 transition-all",
-    btnOutline:
-      "min-h-11 rounded-lg border-2 border-border bg-card px-5 font-semibold text-foreground hover:bg-muted transition-all",
-    btnGhost:
-      "min-h-11 rounded-lg bg-muted px-5 font-semibold text-foreground hover:bg-accent hover:text-accent-foreground transition-all",
-    input:
-      "min-h-11 w-full rounded-lg border border-border bg-card px-4 text-sm text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
-    badge: "rounded-lg px-3 py-1 text-xs font-bold tracking-wide",
-    tabList: "inline-flex rounded-lg bg-card p-1.5 border border-border shadow-xs gap-1",
-    tabActive: "rounded-md bg-brand-strong text-brand-strong-foreground font-semibold",
-    tabIdle: "rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
-  },
-  {
-    id: "nuxtui",
-    label: "Nuxt UI",
-    tagline: "Ring halus, tint aksen modern, sangat bersih",
-    recommendedFor: "SaaS, dokumentasi, & web produk",
+    id: "ring",
+    label: "Outline Ring",
+    tagline: "Garis ring halus dengan sorotan aksen saat aktif",
+    recommendedFor: "Dokumentasi & aplikasi web interaktif",
     control: "rounded-lg ring-1 ring-border",
     card: "rounded-xl ring-1 ring-border bg-card",
     panel: "rounded-xl ring-1 ring-border bg-card shadow-sm",
     btnPrimary:
-      "min-h-11 rounded-lg bg-primary px-4 font-semibold text-primary-foreground ring-1 ring-primary hover:brightness-95 transition-colors",
+      "min-h-11 rounded-lg bg-primary px-4 font-semibold text-primary-foreground ring-1 ring-primary hover:brightness-95 active:scale-[0.98] transition-all",
     btnSecondary:
-      "min-h-11 rounded-lg bg-accent px-4 font-semibold text-accent-foreground ring-1 ring-border hover:brightness-95 transition-colors",
+      "min-h-11 rounded-lg bg-accent px-4 font-semibold text-accent-foreground ring-1 ring-border hover:brightness-95 active:scale-[0.98] transition-all",
     btnOutline:
-      "min-h-11 rounded-lg bg-card px-4 font-medium text-foreground ring-1 ring-border hover:bg-muted transition-colors",
+      "min-h-11 rounded-lg bg-card px-4 font-medium text-foreground ring-1 ring-border hover:bg-muted active:scale-[0.98] transition-all",
     btnGhost:
-      "min-h-11 rounded-lg px-4 font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors",
+      "min-h-11 rounded-lg px-4 font-medium text-muted-foreground hover:bg-muted hover:text-foreground active:scale-[0.98] transition-all",
     input:
       "min-h-11 w-full rounded-lg bg-card px-3.5 text-sm text-foreground ring-1 ring-border placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
     badge: "rounded-md px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ring-border",

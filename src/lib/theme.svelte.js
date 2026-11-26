@@ -33,7 +33,7 @@ class ThemeStore {
     readStorage(PROJECT_KEY, "syifa", ["syifa", "portofolio", "kantor", "qori-tilawah"])
   );
   preset = $state(
-    readStorage(PRESET_KEY, "shadcn", ["shadcn", "antd", "primevue", "nuxtui"])
+    readStorage(PRESET_KEY, "minimal", ["minimal", "elevated", "soft", "compact", "ring"])
   );
 
   constructor() {
