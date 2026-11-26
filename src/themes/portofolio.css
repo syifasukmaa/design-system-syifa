@@ -1,0 +1,21 @@
+/* Tema Portofolio (referensi: web-portofolio-astro) */
+:root {
+  --ds-background: light-dark(#f4f7f8, #1a2327);
+  --ds-foreground: light-dark(#263238, #eceff1);
+  --ds-card: light-dark(#ffffff, #263238);
+  --ds-muted: light-dark(#eceff1, #37474f);
+  --ds-muted-foreground: light-dark(#455a64, #b0bec5);
+  --ds-border: light-dark(#78909c, #607d8b);
+  --ds-primary: light-dark(#1a6fa0, #5cb8ee);
+  --ds-primary-foreground: light-dark(#ffffff, #0f1a20);
+  --ds-brand: light-dark(#1a6fa0, #7cc7f2);
+  --ds-brand-strong: light-dark(#263238, #1a6fa0);
+  --ds-brand-foreground: light-dark(#ffffff, #0f1a20);
+  --ds-brand-strong-foreground: #ffffff;
+  --ds-accent: light-dark(#e1f1fa, #1e3a4c);
+  --ds-accent-foreground: light-dark(#144e70, #dff2fc);
+  --ds-ring: light-dark(#1a6fa0, #5cb8ee);
+  --ds-font-display: "Poppins", "DM Sans", Arial, sans-serif;
+  --ds-font-sans: "DM Sans", "Poppins", Arial, sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

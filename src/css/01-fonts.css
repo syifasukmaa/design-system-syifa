@@ -1,0 +1,15 @@
+/* Dua font variabel, subset latin, dimuat relatif terhadap file CSS ini. */
+@font-face {
+  font-family: "Syifa Display";
+  src: url("fonts/syifa-display.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Syifa Text";
+  src: url("fonts/syifa-text.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}

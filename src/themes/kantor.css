@@ -1,0 +1,21 @@
+/* Tema Kantor (referensi: super-backoffice) */
+:root {
+  --ds-background: light-dark(#f7fafb, #0f1923);
+  --ds-foreground: light-dark(#24282e, #e2e8f0);
+  --ds-card: light-dark(#ffffff, #1a2635);
+  --ds-muted: light-dark(#eef4f5, #243447);
+  --ds-muted-foreground: light-dark(#4a5866, #a3b9cc);
+  --ds-border: light-dark(#7b8d98, #4b6278);
+  --ds-primary: light-dark(#0a7c7a, #0abfbc);
+  --ds-primary-foreground: light-dark(#ffffff, #071f21);
+  --ds-brand: light-dark(#0e4244, #5ce0dd);
+  --ds-brand-strong: light-dark(#0e4244, #0d6869);
+  --ds-brand-foreground: light-dark(#ffffff, #071f21);
+  --ds-brand-strong-foreground: #ffffff;
+  --ds-accent: light-dark(#d8f4f5, #163b42);
+  --ds-accent-foreground: light-dark(#0e4244, #d8f4f5);
+  --ds-ring: light-dark(#0e4244, #0abfbc);
+  --ds-font-display: "Montserrat", Arial, sans-serif;
+  --ds-font-sans: "Montserrat", Arial, sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

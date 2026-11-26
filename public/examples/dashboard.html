@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringkasan penjualan | Lumbung</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legacy.css">
+<style>:root { --font-display: "Poppins", Arial, sans-serif; --font-text: "Poppins", Arial, sans-serif; }</style>
+</head>
+<body>
+<a class="skip-link" href="#isi">Lewati ke isi</a>
+<div class="app">
+  <aside class="app__sidebar" aria-label="Menu utama">
+    <a class="nav__brand app__brand" href="#"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--umber-900)"/><path d="M8 22h16l-2-9H10z" fill="var(--amber-500)"/></svg>Lumbung</a>
+    <ul class="side-nav">
+      <li><a href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg>Ringkasan</a></li>
+      <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Pesanan</a></li>
+      <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/></svg>Stok</a></li>
+      <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"/></svg>Pelanggan</a></li>
+      <li><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>Pengaturan</a></li>
+    </ul>
+  </aside>
+
+  <div class="app__main">
+    <header class="app__bar">
+      <h1 style="font-size: var(--text-xl)">Ringkasan penjualan</h1>
+      <div class="cluster"><span class="text-muted" style="font-size: var(--text-sm)">Sabtu, 21 November 2026</span><span class="avatar" aria-label="Akun Ratna">RA</span></div>
+    </header>
+
+    <main class="app__content" id="isi">
+      <div class="stat-grid">
+        <div class="stat"><div class="stat__label">Omzet hari ini</div><div class="stat__value">Rp 4,82 jt</div><div class="stat__delta stat__delta--up">Naik 12% dari kemarin</div></div>
+        <div class="stat"><div class="stat__label">Transaksi</div><div class="stat__value">138</div><div class="stat__delta stat__delta--up">Naik 9 transaksi</div></div>
+        <div class="stat"><div class="stat__label">Rata-rata per transaksi</div><div class="stat__value">Rp 34.900</div><div class="stat__delta stat__delta--down">Turun 3%</div></div>
+        <div class="stat"><div class="stat__label">Stok menipis</div><div class="stat__value">6 produk</div><div class="stat__delta"><a href="#">Lihat daftar</a></div></div>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel" aria-labelledby="h-omzet">
+          <div class="panel__head"><h2 id="h-omzet">Omzet 7 hari terakhir</h2><span class="badge badge--brand">Juta rupiah</span></div>
+          <div class="panel__body">
+            <div class="bars" role="img" aria-label="Omzet harian: Minggu 3,1; Senin 3,6; Selasa 3,3; Rabu 4,0; Kamis 3,8; Jumat 4,3; Sabtu 4,8 juta rupiah">
+              <div class="is-muted" style="--v: 65"><span></span>Min</div>
+              <div class="is-muted" style="--v: 75"><span></span>Sen</div>
+              <div class="is-muted" style="--v: 69"><span></span>Sel</div>
+              <div class="is-muted" style="--v: 83"><span></span>Rab</div>
+              <div class="is-muted" style="--v: 79"><span></span>Kam</div>
+              <div class="is-muted" style="--v: 90"><span></span>Jum</div>
+              <div style="--v: 100"><span></span>Sab</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-top">
+          <div class="panel__head"><h2 id="h-top">Produk terlaris</h2></div>
+          <div class="panel__body stack" style="--stack-gap: var(--space-4)">
+            <div><div class="cluster" style="justify-content: space-between"><span>Kopi susu</span><span class="num">64 terjual</span></div><div class="progress" role="progressbar" aria-label="Kopi susu" aria-valuenow="64" aria-valuemin="0" aria-valuemax="64" style="--value: 100%; margin-top: var(--space-2)"><span></span></div></div>
+            <div><div class="cluster" style="justify-content: space-between"><span>Roti bakar</span><span class="num">41 terjual</span></div><div class="progress" role="progressbar" aria-label="Roti bakar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="64" style="--value: 64%; margin-top: var(--space-2)"><span></span></div></div>
+            <div><div class="cluster" style="justify-content: space-between"><span>Es teh</span><span class="num">33 terjual</span></div><div class="progress" role="progressbar" aria-label="Es teh" aria-valuenow="33" aria-valuemin="0" aria-valuemax="64" style="--value: 52%; margin-top: var(--space-2)"><span></span></div></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="h-order">
+        <div class="panel__head"><h2 id="h-order">Pesanan terbaru</h2><a class="btn btn--sm" href="#">Lihat semua</a></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Pesanan</th><th scope="col">Pelanggan</th><th scope="col">Metode</th><th scope="col">Status</th><th scope="col" class="num">Total</th></tr></thead>
+            <tbody>
+              <tr><td>#1042</td><td>Sari Wulandari</td><td>QRIS</td><td><span class="badge badge--success badge--dot">Lunas</span></td><td class="num">Rp 245.000</td></tr>
+              <tr><td>#1041</td><td>Andi Pratama</td><td>Transfer</td><td><span class="badge badge--warning badge--dot">Menunggu</span></td><td class="num">Rp 1.180.000</td></tr>
+              <tr><td>#1040</td><td>Dewi Lestari</td><td>Kartu</td><td><span class="badge badge--danger badge--dot">Gagal</span></td><td class="num">Rp 89.500</td></tr>
+              <tr><td>#1039</td><td>Budi Santoso</td><td>Tunai</td><td><span class="badge badge--success badge--dot">Lunas</span></td><td class="num">Rp 62.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

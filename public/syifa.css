@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Salin file ini ke proyek Tailwind CSS v4; impor Tailwind sudah ada di atas. */
+:root {
+  color-scheme: light dark;
+  --ds-background: light-dark(#faf7f1, #1a130c);
+  --ds-foreground: light-dark(#271d14, #f2ece1);
+  --ds-card: light-dark(#ffffff, #271d14);
+  --ds-muted: light-dark(#f2ece1, #392d22);
+  --ds-muted-foreground: light-dark(#675645, #cdbda5);
+  --ds-border: light-dark(#7f6c57, #ad9a82);
+  --ds-primary: #f4b400;
+  --ds-primary-foreground: #1a130c;
+  --ds-brand: light-dark(#4e3e2f, #e4d9c8);
+  --ds-brand-strong: light-dark(#4e3e2f, #675645);
+  --ds-brand-foreground: light-dark(#ffffff, #271d14);
+  --ds-brand-strong-foreground: #ffffff;
+  --ds-accent: light-dark(#fff0bf, #5a3b0b);
+  --ds-accent-foreground: light-dark(#382407, #fff9e6);
+  --ds-success-bg: light-dark(#e8f3e2, #1c2d18);
+  --ds-success-foreground: light-dark(#2d6126, #a6db98);
+  --ds-warning-bg: light-dark(#ffebd6, #3a220d);
+  --ds-warning-foreground: light-dark(#8a4000, #ffba7a);
+  --ds-danger-bg: light-dark(#fce6e1, #3c1914);
+  --ds-danger-foreground: light-dark(#a12a1e, #ffaba0);
+  --ds-ring: light-dark(#4e3e2f, #ffd54d);
+  --ds-font-display: "Poppins", Arial, sans-serif;
+  --ds-font-sans: "Poppins", Arial, sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --color-background: var(--ds-background);
+  --color-foreground: var(--ds-foreground);
+  --color-card: var(--ds-card);
+  --color-muted: var(--ds-muted);
+  --color-muted-foreground: var(--ds-muted-foreground);
+  --color-border: var(--ds-border);
+  --color-primary: var(--ds-primary);
+  --color-primary-foreground: var(--ds-primary-foreground);
+  --color-brand: var(--ds-brand);
+  --color-brand-strong: var(--ds-brand-strong);
+  --color-brand-foreground: var(--ds-brand-foreground);
+  --color-brand-strong-foreground: var(--ds-brand-strong-foreground);
+  --color-accent: var(--ds-accent);
+  --color-accent-foreground: var(--ds-accent-foreground);
+  --color-success-bg: var(--ds-success-bg);
+  --color-success-foreground: var(--ds-success-foreground);
+  --color-warning-bg: var(--ds-warning-bg);
+  --color-warning-foreground: var(--ds-warning-foreground);
+  --color-danger-bg: var(--ds-danger-bg);
+  --color-danger-foreground: var(--ds-danger-foreground);
+  --color-ring: var(--ds-ring);
+  --font-display: var(--ds-font-display);
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--ds-background); color: var(--ds-foreground); font-family: var(--ds-font-sans); }
+  pre, code, kbd, samp { font-family: var(--ds-font-sans); }
+  :focus-visible { outline: 3px solid var(--ds-ring); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  dialog::backdrop { background: rgb(26 19 12 / 0.65); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "syifa-design-system",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Dokumentasi komponen Svelte dan Tailwind CSS serta tema proyek Syifa",
+  "scripts": {
+    "dev": "bunx --bun vite --port 3000",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview --port 3000",
+    "verify": "bun scripts/verify-site.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "svelte": "^5.59.2",
+    "tailwindcss": "file:vendor/tailwindcss-4.3.5.tgz",
+    "vite": "^8.3.8"
+  }
+}

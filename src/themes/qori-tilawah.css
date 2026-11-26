@@ -1,0 +1,21 @@
+/* Tema Qori Tilawah (referensi: qori_tilawah/landing-page) */
+:root {
+  --ds-background: light-dark(#faf6f0, #1b100d);
+  --ds-foreground: light-dark(#2a120a, #f6ece4);
+  --ds-card: light-dark(#ffffff, #281713);
+  --ds-muted: light-dark(#f3ece1, #35211b);
+  --ds-muted-foreground: light-dark(#6b534b, #d7bdb1);
+  --ds-border: light-dark(#90766c, #947b70);
+  --ds-primary: #ffb901;
+  --ds-primary-foreground: #2b0901;
+  --ds-brand: light-dark(#521301, #f1c0a9);
+  --ds-brand-strong: light-dark(#521301, #9d563e);
+  --ds-brand-foreground: light-dark(#ffffff, #281713);
+  --ds-brand-strong-foreground: #ffffff;
+  --ds-accent: light-dark(#fff2cb, #5c3c11);
+  --ds-accent-foreground: light-dark(#521301, #fff0d0);
+  --ds-ring: light-dark(#521301, #ffb901);
+  --ds-font-display: "Playfair Display", Georgia, serif;
+  --ds-font-sans: "Plus Jakarta Sans", "Poppins", Arial, sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

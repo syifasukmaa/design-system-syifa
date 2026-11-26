@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumbung: kasir dan stok untuk toko kecil</title>
+<meta name="description" content="Contoh landing page yang dibuat dengan Syifa Design System.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legacy.css">
+<style>
+  :root { --font-display: "Poppins", Arial, sans-serif; --font-text: "Poppins", Arial, sans-serif; }
+  /* CSS khusus halaman ini, tanpa @layer sehingga otomatis menang atas Syifa. */
+  .receipt { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface-raised); border: 1px solid var(--border); box-shadow: var(--shadow-lg); transform: rotate(1.5deg); max-inline-size: 22rem; margin-inline: auto; }
+  .receipt dl { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0; font-size: var(--text-sm); }
+  .receipt dt { color: var(--text-muted); } .receipt dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+  .receipt .total { display: flex; justify-content: space-between; padding-top: var(--space-3); border-top: 1.5px dashed var(--border-control); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; }
+  .logos { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); color: var(--text-muted); font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#isi">Lewati ke isi</a>
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="#"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--umber-900)"/><path d="M8 22h16l-2-9H10z" fill="var(--amber-500)"/></svg>Lumbung</a>
+    <ul class="nav__links"><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#cerita">Cerita</a></li></ul>
+    <a class="btn btn--primary btn--sm" href="#harga">Coba gratis</a>
+  </div>
+</header>
+
+<main id="isi">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <h1 class="hero__title">Kasir dan stok yang tidak bikin pusing</h1>
+        <p class="hero__lead">Catat penjualan dari ponsel, pantau stok otomatis, dan lihat untung hari ini tanpa buku besar. Dibuat untuk warung, kafe, dan toko kelontong.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#harga">Mulai gratis 14 hari</a>
+          <a class="btn btn--lg" href="#fitur">Lihat fitur</a>
+        </div>
+        <p class="text-muted" style="margin-top: var(--space-4); font-size: var(--text-sm)">Tanpa kartu kredit. Batalkan kapan saja.</p>
+      </div>
+      <div class="receipt" aria-label="Contoh struk penjualan">
+        <strong class="num">Kopi Syifa, 21 Nov 2026</strong>
+        <dl>
+          <dt>2 Kopi susu</dt><dd>Rp 36.000</dd>
+          <dt>1 Roti bakar</dt><dd>Rp 18.000</dd>
+          <dt>1 Es teh</dt><dd>Rp 8.000</dd>
+        </dl>
+        <div class="total"><span>Total</span><span class="num">Rp 62.000</span></div>
+        <p style="margin-top: var(--space-3)"><span class="badge badge--success badge--dot">Lunas via QRIS</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="fitur">
+    <div class="container">
+      <div class="section__head"><h2>Semua yang dibutuhkan toko kecil</h2><p>Tiga hal yang paling sering dikerjakan pemilik toko, dibuat selesai dalam hitungan detik.</p></div>
+      <div class="feature-grid">
+        <div class="card"><div class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></div><h3 class="card__title">Kasir cepat</h3><p>Ketuk produk, terima tunai atau QRIS, struk terkirim lewat WhatsApp.</p></div>
+        <div class="card"><div class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3 6.4 3.5L12 11.3 5.6 7.8zM5 9.5l6 3.3v6.5l-6-3.3z"/></svg></div><h3 class="card__title">Stok otomatis</h3><p>Stok berkurang tiap penjualan. Anda diberi tahu sebelum barang habis.</p></div>
+        <div class="card"><div class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg></div><h3 class="card__title">Laporan harian</h3><p>Omzet, untung, dan produk terlaris masuk ke email setiap malam.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cerita">
+    <div class="container container--narrow">
+      <blockquote class="quote" style="margin: 0">Dulu saya tutup toko jam sembilan, lalu hitung stok sampai jam sebelas. Sekarang selesai sebelum saya menutup rolling door.
+        <footer>Ibu Ratna, pemilik Warung Sinar, Bandung</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="harga">
+    <div class="container">
+      <div class="section__head"><h2>Harga jelas, tanpa biaya tersembunyi</h2><p>Semua paket gratis selama 14 hari pertama.</p></div>
+      <div class="pricing">
+        <div class="card stack"><h3 class="card__title">Mulai</h3><p class="price num">Rp 0<small> /bulan</small></p><p class="text-muted">Untuk toko yang baru mencoba.</p><ul class="check-list"><li>1 perangkat kasir</li><li>50 produk</li><li>Laporan mingguan</li></ul><a class="btn" href="#">Pilih Mulai</a></div>
+        <div class="card card--raised stack" style="border-color: var(--primary-border); border-width: 2px"><div class="cluster"><h3 class="card__title" style="margin: 0">Tumbuh</h3><span class="badge badge--brand">Paling dipilih</span></div><p class="price num">Rp 99rb<small> /bulan</small></p><p class="text-muted">Untuk toko yang ramai tiap hari.</p><ul class="check-list"><li>3 perangkat kasir</li><li>Produk tanpa batas</li><li>Laporan harian dan QRIS</li></ul><a class="btn btn--primary" href="#">Pilih Tumbuh</a></div>
+        <div class="card stack"><h3 class="card__title">Cabang</h3><p class="price num">Rp 249rb<small> /bulan</small></p><p class="text-muted">Untuk pemilik beberapa toko.</p><ul class="check-list"><li>Perangkat tanpa batas</li><li>Stok antar cabang</li><li>Dukungan prioritas</li></ul><a class="btn" href="#">Pilih Cabang</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-theme="dark" style="background: var(--bg); color: var(--text)">
+    <div class="container">
+      <div class="cta-band"><h2>Tutup toko tanpa lembur hitung stok</h2><p>Buat akun dalam dua menit, impor produk dari Excel, dan mulai berjualan hari ini.</p><a class="btn btn--dark btn--lg" href="#harga">Mulai gratis 14 hari</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container cluster" style="justify-content: space-between"><span>Contoh halaman Syifa Design System</span><a href="../index.html">Kembali ke dokumentasi</a></div></footer>
+</body>
+</html>
