@@ -8,7 +8,7 @@
   let copiedSnippet = $state(false);
   let files = $state([
     { name: "syifa-tokens.css", size: "2.4 KB" },
-    { name: "kantor-theme.css", size: "1.1 KB" },
+    { name: "reading-book-tracker.css", size: "Contoh berkas" },
   ]);
 </script>
 
@@ -45,7 +45,7 @@
       </button>
     </div>
     <pre class="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground"><code>@import "./syifa.css";
-@import "./themes/kantor.css";</code></pre>
+@import "./themes/reading-book-tracker.css";</code></pre>
   </div>
 
 {:else if slug === "typography"}
@@ -53,7 +53,7 @@
     <h1 class="font-display text-3xl font-bold leading-tight text-foreground">Judul Utama Halaman (Display)</h1>
     <h2 class="font-display text-2xl font-bold text-foreground">Subjudul Bagian</h2>
     <p class="max-w-prose text-sm leading-7 text-muted-foreground">
-      Paragraf isi memakai font sans dari tema proyek aktif (Poppins, DM Sans, Montserrat, atau Plus Jakarta Sans) dengan jarak baris yang nyaman dibaca.
+      Paragraf isi memakai Poppins pada semua tema proyek, dengan jarak baris yang nyaman dibaca.
     </p>
     <p class="font-mono text-xs text-brand">Monospace · JetBrains Mono untuk kode & token</p>
   </div>
@@ -61,8 +61,8 @@
 {:else if slug === "item"}
   <div class="grid max-w-md gap-2">
     {#each [
-      { title: "Tema Portofolio Astro", sub: "DM Sans · BlueGrey · Ocean Blue", icon: "palette" },
-      { title: "Tema Super Backoffice", sub: "Montserrat · Teal · Navy", icon: "layers" },
+      { title: "Tema Portofolio Astro", sub: "Poppins · BlueGrey · Ocean Blue", icon: "palette" },
+      { title: "Tema Reading Book Tracker", sub: "Poppins · Biru laut · Navy", icon: "layers" },
     ] as row}
       <div class="flex items-center justify-between gap-3 {p.card} p-3.5">
         <div class="flex items-center gap-3 min-w-0">

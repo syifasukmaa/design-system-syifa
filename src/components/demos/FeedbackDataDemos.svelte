@@ -22,7 +22,7 @@
   let sortAsc = $state(true);
   const allRows = [
     { name: "Portofolio Astro", preset: "Minimal", status: "Aktif", pages: 8 },
-    { name: "Super Backoffice", preset: "Terstruktur", status: "Aktif", pages: 24 },
+    { name: "Reading Book Tracker", preset: "Tanpa Border", status: "Contoh", pages: 24 },
     { name: "Qori Tilawah", preset: "Drop Shadow", status: "Aktif", pages: 6 },
     { name: "Dokumentasi Internal", preset: "Outline Ring", status: "Draf", pages: 12 },
   ];
@@ -163,7 +163,7 @@
       </thead>
       <tbody class="text-foreground">
         <tr class="border-t border-border"><td class="p-4">Portofolio Astro</td><td class="p-4">Portofolio</td><td class="p-4 text-right tabular-nums">8</td></tr>
-        <tr class="border-t border-border"><td class="p-4">Super Backoffice</td><td class="p-4">Kantor</td><td class="p-4 text-right tabular-nums">24</td></tr>
+        <tr class="border-t border-border"><td class="p-4">Reading Book Tracker</td><td class="p-4">Biru laut</td><td class="p-4 text-right tabular-nums">24</td></tr>
         <tr class="border-t border-border"><td class="p-4">Qori Tilawah</td><td class="p-4">Qori Tilawah</td><td class="p-4 text-right tabular-nums">6</td></tr>
       </tbody>
     </table>

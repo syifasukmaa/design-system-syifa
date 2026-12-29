@@ -14,7 +14,7 @@ function syncSyifaTokens() {
         resolve(root, "src/tailwind/syifa.css"),
         resolve(root, "public/syifa.css")
       );
-      for (const theme of ["qori-tilawah", "portofolio", "kantor"]) {
+      for (const theme of ["qori-tilawah", "portofolio", "reading-book-tracker"]) {
         copyFileSync(
           resolve(root, `src/themes/${theme}.css`),
           resolve(root, `public/themes/${theme}.css`)
@@ -26,4 +26,13 @@ function syncSyifaTokens() {
 
 export default defineConfig({
   plugins: [syncSyifaTokens(), tailwindcss(), svelte()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        landing: resolve(import.meta.dirname, 'examples/landing.html'),
+        preview: resolve(import.meta.dirname, 'preview.html'),
+      },
+    },
+  },
 });

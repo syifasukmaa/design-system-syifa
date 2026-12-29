@@ -1,0 +1,7 @@
+/* Garis hanya untuk kontrol dan pemisah isi, bukan setiap wadah dokumentasi. */
+.docs-header { box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-border) 18%, transparent); }
+.docs-body { min-height: calc(100vh - 10rem); }
+.docs-body main > section { scroll-margin-top: 7rem; }
+.docs-body main > section > h2 { text-wrap: balance; }
+.docs-body [data-preview] { background: var(--ds-muted); }
+.docs-body [data-code-block] pre { scrollbar-width: thin; }

@@ -1,0 +1,19 @@
+/* Sumber: reading-book/reading_book_frontend/src/routes/layout.css
+   Pasangan tema classic dan dark aktif; diadaptasi ke token semantik Syifa. */
+:root {
+  --ds-background: light-dark(#f5fbff, #08172e);
+  --ds-foreground: light-dark(#00174d, #f5fbff);
+  --ds-card: light-dark(#ffffff, #102541);
+  --ds-muted: light-dark(#e4f5fc, #193654);
+  --ds-muted-foreground: light-dark(#405972, #afc8dc);
+  --ds-border: light-dark(#6b8a9e, #6e8ba6);
+  --ds-primary: light-dark(#0075b5, #85dafa);
+  --ds-primary-foreground: light-dark(#ffffff, #08172e);
+  --ds-brand: light-dark(#0075b5, #85dafa);
+  --ds-brand-strong: light-dark(#00174d, #85dafa);
+  --ds-brand-foreground: light-dark(#ffffff, #08172e);
+  --ds-brand-strong-foreground: light-dark(#ffffff, #08172e);
+  --ds-accent: light-dark(#e4f5fc, #193654);
+  --ds-accent-foreground: light-dark(#00174d, #f5fbff);
+  --ds-ring: light-dark(#0075b5, #85dafa);
+}

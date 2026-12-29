@@ -20,8 +20,6 @@
   // Menubar
   let openMenu = $state("");
   let menuLog = $state("Pilih menu untuk menjalankan perintah.");
-  // Navigation Menu
-  let navSection = $state("produk");
   // Tabs
   let activeTab = $state("ringkasan");
   // Sidebar
@@ -46,14 +44,19 @@
       </button>
     </div>
     <div class="flex flex-wrap items-center gap-3 border-t border-border pt-4">
-      <button type="button" class="{p.btnPrimary} inline-flex items-center gap-2" onclick={() => (buttonFeedback = "Proyek baru dibuat")}>
+      <button type="button" class="{p.btnSecondary} inline-flex items-center gap-2" onclick={() => (buttonFeedback = "Tambah proyek dipilih pada contoh")}>
         <Icon name="plus" size={18} />
         <span>Tambah proyek</span>
       </button>
-      <button type="button" class="{p.btnOutline} inline-flex items-center gap-2" onclick={() => (buttonFeedback = "Berkas diunduh")}>
+      <button type="button" class="{p.btnOutline} inline-flex items-center gap-2" onclick={() => (buttonFeedback = "Unduh dipilih pada contoh")}>
         <Icon name="download" size={18} />
         <span>Unduh</span>
       </button>
+    </div>
+    <div class="grid max-w-md gap-3">
+      <button type="button" class="{p.btnOutline} w-full" onclick={() => (buttonFeedback = "Tombol lebar penuh dipilih")}>Lebar penuh</button>
+      <button type="button" class="{p.btnOutline} w-fit" onclick={() => (buttonFeedback = "Tombol mengikuti isi dipilih")}>Mengikuti isi</button>
+      <button type="button" class="{p.btnOutline} w-fit" disabled>Tidak tersedia</button>
     </div>
     <p class="text-sm text-muted-foreground" role="status" aria-live="polite">{buttonFeedback}</p>
   </div>
@@ -206,39 +209,6 @@
       {/each}
     </div>
     <p class="text-sm text-muted-foreground" role="status" aria-live="polite">{menuLog}</p>
-  </div>
-
-{:else if slug === "navigation-menu"}
-  <div class="grid gap-4">
-    <nav class="flex flex-wrap gap-2 {p.card} p-2" aria-label="Menu navigasi contoh">
-      {#each [
-        { id: "produk", label: "Komponen", desc: "66 komponen Svelte 5 siap salin untuk semua proyek." },
-        { id: "tema", label: "Tema proyek", desc: "Palet Portofolio Astro, Super Backoffice, dan Qori Tilawah." },
-        { id: "ikon", label: "Ikon", desc: "Ikon SVG konsisten tanpa ketergantungan eksternal." },
-      ] as item}
-        <button
-          type="button"
-          class="min-h-11 rounded-md px-4 text-sm font-semibold {navSection === item.id
-            ? 'bg-accent text-accent-foreground'
-            : 'text-foreground hover:bg-muted'}"
-          onclick={() => (navSection = item.id)}
-        >
-          {item.label}
-        </button>
-      {/each}
-    </nav>
-    <div class="{p.card} p-5">
-      {#if navSection === "produk"}
-        <p class="font-semibold text-foreground">Katalog Komponen</p>
-        <p class="mt-1 text-sm text-muted-foreground">Pilih gaya Minimal, Drop Shadow, Tanpa Border, Terstruktur, atau Outline Ring sesuai kebutuhan proyek.</p>
-      {:else if navSection === "tema"}
-        <p class="font-semibold text-foreground">Sistem Tema Proyek</p>
-        <p class="mt-1 text-sm text-muted-foreground">Satu komponen yang sama otomatis menyesuaikan warna dan font proyek tujuan.</p>
-      {:else}
-        <p class="font-semibold text-foreground">Koleksi Ikon SVG</p>
-        <p class="mt-1 text-sm text-muted-foreground">Ikon ringan 24 px dengan warna mengikuti teks aktif.</p>
-      {/if}
-    </div>
   </div>
 
 {:else if slug === "tabs"}

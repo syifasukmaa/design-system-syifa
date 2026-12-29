@@ -16,7 +16,7 @@
         kind: "home",
         active: "home",
         title: "Mulai",
-        summary: "Syifa Design System dengan 66 komponen Svelte 5, 4 preset gaya, ikon SVG, dan 3 tema proyek.",
+        summary: "Komponen Svelte 5, lima preset gaya, ikon SVG, dan tema proyek Syifa.",
       };
     }
 
@@ -48,7 +48,7 @@
         kind: "projects",
         active: "projects",
         title: "Tema proyek",
-        summary: "Dokumentasi warna dan tipografi untuk Portofolio Astro, Super Backoffice, dan Qori Tilawah.",
+        summary: "Tema Portofolio, Reading Book Tracker, dan Qori Tilawah dengan tipografi Poppins.",
       };
     }
 
@@ -62,13 +62,13 @@
       };
     }
 
-    if (path === "/projects/kantor") {
+    if (path === "/projects/reading-book-tracker") {
       return {
         kind: "project-theme",
-        active: "kantor",
-        projectId: "kantor",
-        title: "Kantor (Super Backoffice)",
-        summary: "Tema warna dan font Super Backoffice untuk proyek kantor.",
+        active: "reading-book-tracker",
+        projectId: "reading-book-tracker",
+        title: "Reading Book Tracker",
+        summary: "Palet biru dari frontend Reading Book yang aktif.",
       };
     }
 
@@ -86,7 +86,7 @@
       kind: "home",
       active: "home",
       title: "Mulai",
-      summary: "Syifa Design System dengan 66 komponen Svelte 5, 4 preset gaya, ikon SVG, dan 3 tema proyek.",
+      summary: "Komponen Svelte 5, lima preset gaya, ikon SVG, dan tema proyek Syifa.",
     };
   });
 

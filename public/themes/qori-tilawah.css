@@ -15,7 +15,7 @@
   --ds-accent: light-dark(#fff2cb, #5c3c11);
   --ds-accent-foreground: light-dark(#521301, #fff0d0);
   --ds-ring: light-dark(#521301, #ffb901);
-  --ds-font-display: "Playfair Display", Georgia, serif;
-  --ds-font-sans: "Plus Jakarta Sans", "Poppins", Arial, sans-serif;
-  --ds-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ds-font-display: "Poppins", Arial, sans-serif;
+  --ds-font-sans: "Poppins", Arial, sans-serif;
+  --ds-font-mono: "Poppins", Arial, sans-serif;
 }

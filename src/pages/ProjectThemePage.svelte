@@ -1,7 +1,7 @@
 <script>
   import PageHeading from "../components/layout/PageHeading.svelte";
   import CodeBlock from "../components/layout/CodeBlock.svelte";
-  import { portofolioCss, kantorCss, qoriCss } from "../lib/catalog.js";
+  import { portofolioCss, readingBookCss, qoriCss } from "../lib/catalog.js";
   import { theme } from "../lib/theme.svelte.js";
   import { router } from "../lib/router.svelte.js";
 
@@ -12,8 +12,8 @@
       title: "Portofolio (Astro)",
       source: "web-portofolio-astro",
       summary:
-        "Mengambil palet BlueGrey dan Ocean Blue serta tipografi DM Sans, Poppins, dan JetBrains Mono dari situs portofolio Astro Anda.",
-      fonts: "Display: Poppins · Body: DM Sans · Mono: JetBrains Mono",
+        "Palet BlueGrey dan Ocean Blue dari situs portofolio Astro Anda. Dokumentasi dan contoh tetap memakai Poppins.",
+      fonts: "Judul, isi, dan kontrol: Poppins",
       recommendedPreset: "minimal",
       recommendedPresetLabel: "Minimal / Tanpa Border",
       file: "portofolio.css",
@@ -24,28 +24,28 @@
         { label: "Ocean Blue · aksi", cls: "bg-primary" },
       ],
     },
-    kantor: {
-      title: "Kantor (Super Backoffice)",
-      source: "super-backoffice",
+    "reading-book-tracker": {
+      title: "Reading Book Tracker",
+      source: "reading-book/reading_book_frontend/src/routes/layout.css",
       summary:
-        "Mengambil palet bersih putih/navy dengan aksen Teal dan tipografi Montserrat dari aplikasi Super Backoffice Anda.",
-      fonts: "Display & Body: Montserrat · Mono: JetBrains Mono",
-      recommendedPreset: "compact",
-      recommendedPresetLabel: "Terstruktur",
-      file: "kantor.css",
-      css: kantorCss,
+        "Biru laut, navy, dan permukaan biru muda dari tema classic serta dark frontend yang aktif. Folder reading_book_tracker berisi backend; warna diambil dari antarmukanya. Border kontrol disesuaikan agar mudah dikenali. Poppins dipakai untuk contoh.",
+      fonts: "Judul, isi, dan kontrol: Poppins",
+      recommendedPreset: "soft",
+      recommendedPresetLabel: "Tanpa Border",
+      file: "reading-book-tracker.css",
+      css: readingBookCss,
       swatches: [
-        { label: "Putih / Navy · latar", cls: "border border-border bg-background" },
-        { label: "Deep Teal · identitas", cls: "bg-brand-strong" },
-        { label: "Teal · aksi utama", cls: "bg-primary" },
+        { label: "Biru muda / Navy · latar", cls: "border border-border bg-background" },
+        { label: "Navy / Biru muda · identitas", cls: "bg-brand-strong" },
+        { label: "Biru laut / Cyan · aksi utama", cls: "bg-primary" },
       ],
     },
     "qori-tilawah": {
       title: "Qori Tilawah",
       source: "qori_tilawah/landing-page",
       summary:
-        "Memadukan krem hangat, marun, amber, serta tipografi Playfair Display dan Plus Jakarta Sans dari landing page Qori Tilawah.",
-      fonts: "Display: Playfair Display · Body: Plus Jakarta Sans · Mono: JetBrains Mono",
+        "Krem hangat, marun, dan amber dari landing page Qori Tilawah, dengan Poppins untuk seluruh contoh dokumentasi.",
+      fonts: "Judul, isi, dan kontrol: Poppins",
       recommendedPreset: "elevated",
       recommendedPresetLabel: "Drop Shadow",
       file: "qori-tilawah.css",
@@ -67,7 +67,7 @@
   }
 </script>
 
-<PageHeading eyebrow="Tema proyek · {info.source}" title={info.title} summary={info.summary} />
+<PageHeading eyebrow="Tema proyek" title={info.title} summary={info.summary} />
 
 <div class="mt-6 flex flex-wrap items-center gap-3">
   <button
@@ -75,29 +75,31 @@
     class="min-h-11 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:brightness-95"
     onclick={applyAndInspect}
   >
-    Aktifkan tema & lihat 66 komponen
+    Aktifkan tema & lihat komponen
   </button>
-  <span class="rounded-md border border-border bg-card px-3.5 py-2.5 text-xs font-medium text-muted-foreground">
+  <span class="rounded-md bg-muted px-3.5 py-2.5 text-xs font-medium text-muted-foreground">
     Rekomendasi preset: <strong class="text-foreground">{info.recommendedPresetLabel}</strong>
   </span>
 </div>
 
 <div class="mt-8 grid gap-4 sm:grid-cols-3">
   {#each info.swatches as swatch}
-    <div class="rounded-lg border border-border bg-card p-5">
+    <div class="rounded-lg bg-card p-5">
       <span class="block h-20 rounded-md {swatch.cls}"></span>
       <p class="mt-3 text-sm font-semibold text-foreground">{swatch.label}</p>
     </div>
   {/each}
 </div>
 
-<div class="mt-6 rounded-lg border border-border bg-card p-5">
+<div class="mt-6 rounded-lg bg-card p-5">
   <p class="text-xs font-bold uppercase tracking-widest text-brand">Tipografi Proyek</p>
   <p class="mt-2 font-display text-2xl font-bold text-foreground">Contoh Judul ({info.title})</p>
   <p class="mt-1 text-sm text-muted-foreground">{info.fonts}</p>
 </div>
 
-<section class="mt-10 border-t border-border pt-8">
+<p class="mt-4 break-all text-xs leading-6 text-muted-foreground">Sumber palet: {info.source}</p>
+
+<section class="mt-10 pt-8">
   <h2 class="text-2xl font-bold">Cara memakai tema</h2>
   <p class="mt-3 text-sm leading-7 text-muted-foreground">
     Salin
@@ -107,7 +109,7 @@
       download={info.file}
     >
       file tema {info.title}
-    </a>, lalu impor setelah tema dasar Syifa. Semua 66 komponen akan langsung mengikuti warna dan font proyek ini.
+    </a>, lalu impor setelah tema dasar Syifa. Komponen mengikuti token warna proyek ini. Simpan kedua file di repositori aplikasi agar tidak bergantung pada situs dokumentasi.
   </p>
   <CodeBlock code={`@import "./syifa.css";\n@import "./${info.file}";`} label="CSS aplikasi" />
   <CodeBlock code={info.css} label="Token tema {info.title}" />

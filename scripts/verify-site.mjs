@@ -8,7 +8,7 @@ const read = (path) => readFileSync(resolve(root, path), "utf8");
 
 assert.ok(existsSync(resolve(dist, "index.html")), "dist/index.html tidak ditemukan. Jalankan bun run build dulu.");
 assert.equal(read("dist/syifa.css"), read("src/tailwind/syifa.css"));
-for (const themeName of ["qori-tilawah", "portofolio", "kantor"]) {
+for (const themeName of ["qori-tilawah", "portofolio", "reading-book-tracker"]) {
   assert.equal(
     read(`dist/themes/${themeName}.css`).trim(),
     read(`src/themes/${themeName}.css`).trim(),
@@ -25,7 +25,7 @@ for (const selector of [".rounded-md", ".rounded-lg", ".bg-primary", ".bg-brand-
 }
 
 const indexHtml = read("dist/index.html");
-for (const font of ["Poppins", "DM+Sans", "Montserrat", "Playfair+Display", "Plus+Jakarta+Sans", "JetBrains+Mono"]) {
+for (const font of ["Poppins"]) {
   assert.ok(indexHtml.includes(font), `dist/index.html: font ${font} tidak dimuat`);
 }
 assert.ok(!indexHtml.includes("Contoh landing") && !indexHtml.includes("Contoh dashboard"), "dist/index.html: contoh masuk dokumentasi utama");
@@ -35,7 +35,7 @@ const expectedSlugs = [
   "accordion", "alert", "alert-dialog", "aspect-ratio", "attachment", "avatar", "badge", "breadcrumb",
   "bubble", "button", "button-group", "calendar", "card", "carousel", "chart", "checkbox",
   "code-block", "collapsible", "combobox", "command", "context-menu", "data-table", "date-picker", "dialog",
-  "direction", "drawer", "dropdown-menu", "empty", "field", "hover-card", "input", "input-group",
+  "direction", "drawer", "dropdown-menu", "empty", "field", "footer", "hover-card", "input", "input-group",
   "input-otp", "item", "kbd", "label", "marker", "menubar", "message", "message-scroller",
   "native-select", "navigation-menu", "pagination", "popover", "progress", "questionnaire", "radio-group", "resizable",
   "scroll-area", "select", "separator", "sheet", "sidebar", "skeleton", "slider", "spinner",
@@ -47,7 +47,7 @@ for (const slug of expectedSlugs) {
   assert.ok(catalog.includes(`slug: "${slug}"`), `catalog.js tidak memuat komponen ${slug}`);
 }
 
-const svelteDirs = ["src/components/demos", "src/components/layout", "src/components/ui", "src/pages"];
+const svelteDirs = ["src/components/examples", "src/components/demos", "src/components/layout", "src/components/ui", "src/pages", "src/examples"];
 for (const dir of svelteDirs) {
   for (const file of readdirSync(resolve(root, dir)).filter((f) => f.endsWith(".svelte"))) {
     const content = read(`${dir}/${file}`);
@@ -80,15 +80,21 @@ const themeToggleSource = read("src/components/layout/ThemeToggle.svelte");
 assert.ok(themeToggleSource.includes("data-theme-toggle"), "ThemeToggle.svelte: atribut data-theme-toggle tidak ada");
 assert.ok(!layoutSource.includes("Contoh landing") && !layoutSource.includes("Contoh dashboard"), "Layout.svelte: contoh masuk navbar utama");
 
-for (const path of ["examples/landing.html", "examples/dashboard.html"]) {
+for (const path of ["preview.html", "examples/landing.html", "examples/dashboard.html"]) {
   const html = read(`dist/${path}`);
   assert.ok(html.includes("Poppins"), `${path}: font Poppins tidak dimuat`);
-  assert.ok(html.includes("../assets/legacy.css"), `${path}: CSS arsip tidak ditemukan`);
+  if (path === 'examples/dashboard.html') {
+    assert.ok(html.includes("../assets/legacy.css"), `${path}: CSS arsip tidak ditemukan`);
+  } else {
+    assert.ok(!html.includes('legacy.css'), `${path}: pratinjau aktif masih memakai sumber arsip`);
+    assert.ok(html.includes('type="module"'), `${path}: entry Svelte tidak ditemukan`);
+  }
   assert.ok(!html.includes("../v1/"), `${path}: tautan lama masih ada`);
   for (const match of html.matchAll(/(?:href|src|content)="([^"]+)"/g)) {
     const url = match[1];
     if (url.startsWith("#") || /^(?:https?:|data:|mailto:|\d)/.test(url) || !/\.(?:html|css|js|woff2)(?:#.*)?$/.test(url)) continue;
-    assert.ok(existsSync(resolve(dist, dirname(path), url.split("#")[0])), `${path}: tautan ${url} tidak ditemukan`);
+    const target = url.startsWith('/') ? resolve(dist, url.slice(1).split('#')[0]) : resolve(dist, dirname(path), url.split('#')[0]);
+    assert.ok(existsSync(target), `${path}: tautan ${url} tidak ditemukan`);
   }
 }
 
@@ -107,7 +113,7 @@ const ratio = (a, b) => {
 for (const file of [
   "src/tailwind/syifa.css",
   "src/themes/portofolio.css",
-  "src/themes/kantor.css",
+  "src/themes/reading-book-tracker.css",
   "src/themes/qori-tilawah.css",
 ]) {
   const values = read(file);
@@ -140,4 +146,10 @@ for (const file of [
   }
 }
 
-console.log(`OK: ${expectedSlugs.length} komponen Svelte, ${iconCount} ikon SVG, 4 tema proyek (kontras >= 4,5:1), 4 preset gaya, dan build Vite terverifikasi.`);
+assert.ok(!existsSync(resolve(dist, "themes/kantor.css")), "Tema kantor masih dipublikasikan");
+assert.ok(existsSync(resolve(dist, "guides/pemakaian-dan-serah-terima.md")), "Panduan serah terima tidak ditemukan");
+assert.ok(read("dist/_redirects").includes("/* /index.html 200"), "Fallback rute Netlify tidak ada");
+for (const file of ["src/lib/catalog.js", "src/lib/theme.svelte.js", "src/pages/ProjectsIndexPage.svelte", "src/pages/ProjectThemePage.svelte"]) {
+  assert.ok(!/Super Backoffice|super-backoffice|kantor/.test(read(file)), `${file}: tema yang dihapus masih tersedia`);
+}
+console.log(`OK: ${expectedSlugs.length} komponen Svelte, ${iconCount} ikon SVG, tema dasar + 3 tema proyek (kontras >= 4,5:1), 5 preset gaya, dan fallback Netlify terverifikasi.`);

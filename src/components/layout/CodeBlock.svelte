@@ -24,13 +24,13 @@
   }
 </script>
 
-<div class="mt-5 overflow-hidden rounded-lg border border-border bg-muted" data-code-block>
-  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-2">
+<div class="mt-5 overflow-hidden rounded-lg bg-muted" data-code-block>
+  <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2">
     <span class="text-xs font-semibold text-muted-foreground">{label}</span>
     <button
       class="inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-xs font-semibold transition-all active:scale-95 {stateMode === 'copied'
         ? 'border border-border bg-success-bg text-success-foreground'
-        : 'bg-primary text-primary-foreground shadow-xs hover:brightness-95'}"
+        : 'bg-card text-foreground hover:bg-accent'}"
       type="button"
       data-copy
       onclick={copyCode}

@@ -13,9 +13,7 @@
   let domainVal = $state("syifa-ui");
   let otp = $state(["4", "2", "", ""]);
   let note = $state("");
-  let checkedItems = $state({ email: true, push: false });
   let plan = $state("proyek");
-  let autoSave = $state(true);
   let volume = $state(65);
   let fieldEmail = $state("");
   let fieldSubmitted = $state(false);
@@ -36,7 +34,7 @@
       <input
         id="demo-input-basic"
         class={p.input}
-        placeholder="Contoh: Super Backoffice"
+        placeholder="Contoh: Reading Book Tracker"
         bind:value={inputVal}
       />
       <p class="text-xs text-muted-foreground">
@@ -229,21 +227,6 @@
     {/if}
   </form>
 
-{:else if slug === "checkbox"}
-  <div class="grid gap-3">
-    <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-foreground">
-      <input type="checkbox" class="h-5 w-5 accent-primary" bind:checked={checkedItems.email} />
-      <span>Kirim ringkasan pembaruan lewat email</span>
-    </label>
-    <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-foreground">
-      <input type="checkbox" class="h-5 w-5 accent-primary" bind:checked={checkedItems.push} />
-      <span>Tampilkan pengingat saat tema berubah</span>
-    </label>
-    <p class="text-xs text-muted-foreground" role="status" aria-live="polite">
-      Aktif: {[checkedItems.email && "Email", checkedItems.push && "Pengingat"].filter(Boolean).join(", ") || "Tidak ada"}
-    </p>
-  </div>
-
 {:else if slug === "radio-group"}
   <fieldset class="grid gap-2.5">
     <legend class="mb-2 text-sm font-semibold text-foreground">Cakupan tema</legend>
@@ -260,30 +243,6 @@
       </label>
     {/each}
   </fieldset>
-
-{:else if slug === "switch"}
-  <div class="flex flex-wrap items-center justify-between gap-4 max-w-md {p.card} p-4">
-    <div>
-      <p class="text-sm font-semibold text-foreground">Simpan otomatis</p>
-      <p class="text-xs text-muted-foreground">Perubahan token langsung tersimpan di perangkat.</p>
-    </div>
-    <button
-      type="button"
-      role="switch"
-      aria-checked={autoSave}
-      aria-label="Aktifkan simpan otomatis"
-      class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-md border border-border transition-colors {autoSave
-        ? 'bg-primary'
-        : 'bg-muted'}"
-      onclick={() => (autoSave = !autoSave)}
-    >
-      <span
-        class="inline-block h-5 w-5 rounded bg-card shadow-xs transition-transform {autoSave
-          ? 'translate-x-6'
-          : 'translate-x-1'}"
-      ></span>
-    </button>
-  </div>
 
 {:else if slug === "slider"}
   <div class="grid max-w-md gap-3">

@@ -26,7 +26,7 @@
   --ds-ring: light-dark(#4e3e2f, #ffd54d);
   --ds-font-display: "Poppins", Arial, sans-serif;
   --ds-font-sans: "Poppins", Arial, sans-serif;
-  --ds-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ds-font-mono: "Poppins", Arial, sans-serif;
 }
 
 [data-theme="light"] { color-scheme: light; }
@@ -69,5 +69,20 @@
   :focus-visible { outline: 3px solid var(--ds-ring); outline-offset: 3px; }
   [hidden] { display: none !important; }
   dialog::backdrop { background: rgb(26 19 12 / 0.65); }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  :where(button, a[href], summary, select, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"], label:has(input[type="checkbox"], input[type="radio"]), [role="button"]) { cursor: pointer; }
+  button { min-height: 2.75rem; min-width: 2.75rem; }
+  :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]) { transition: background-color 160ms, color 160ms, filter 160ms, transform 160ms; }
+  :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover { filter: brightness(0.94); }
+  :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active { transform: translateY(1px); }
+  :is(button, input, select, textarea):disabled, [aria-disabled="true"] { cursor: not-allowed; opacity: 0.6; }
+  @media (forced-colors: active) {
+    input[type="checkbox"] { appearance: auto; }
+    input[type="checkbox"] + svg { display: none; }
+    [role="switch"] { border: 2px solid ButtonText; }
+    [role="switch"] > span > span { background: ButtonText; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
 }

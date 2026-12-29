@@ -7,7 +7,7 @@
     "dev": "bunx --bun vite --port 3000",
     "build": "bunx --bun vite build",
     "preview": "bunx --bun vite preview --port 3000",
-    "verify": "bun scripts/verify-site.mjs"
+    "verify": "bun scripts/verify-site.mjs && bun scripts/verify-snippets.mjs"
   },
   "keywords": [],
   "author": "",

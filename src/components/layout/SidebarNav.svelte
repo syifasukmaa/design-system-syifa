@@ -20,7 +20,7 @@
 <nav aria-label="Daftar dokumentasi" class="grid gap-0.5">
   <p class="px-2.5 pb-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">Dasar</p>
   <a
-    class="block min-h-10 rounded-md px-2.5 py-2.5 text-sm font-medium no-underline {active === 'home'
+    class="block min-h-11 rounded-md px-2.5 py-3 text-sm font-medium no-underline {active === 'home'
       ? 'bg-accent text-accent-foreground'
       : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
     href="/"
@@ -30,7 +30,7 @@
     Mulai
   </a>
   <a
-    class="block min-h-10 rounded-md px-2.5 py-2.5 text-sm font-medium no-underline {active === 'icons'
+    class="block min-h-11 rounded-md px-2.5 py-3 text-sm font-medium no-underline {active === 'icons'
       ? 'bg-accent text-accent-foreground'
       : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
     href="/icons"
@@ -42,7 +42,7 @@
 
   <p class="mt-4 px-2.5 pb-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">Tema proyek</p>
   <a
-    class="block min-h-10 rounded-md px-2.5 py-2.5 text-sm font-medium no-underline {active === 'projects'
+    class="block min-h-11 rounded-md px-2.5 py-3 text-sm font-medium no-underline {active === 'projects'
       ? 'bg-accent text-accent-foreground'
       : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
     href="/projects"
@@ -53,7 +53,7 @@
   </a>
   {#each projectLinks as item}
     <a
-      class="block min-h-10 rounded-md px-2.5 py-2.5 text-sm font-medium no-underline {active === item.slug
+      class="block min-h-11 rounded-md px-2.5 py-3 text-sm font-medium no-underline {active === item.slug
         ? 'bg-accent text-accent-foreground'
         : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
       href="/projects/{item.slug}"
@@ -70,7 +70,7 @@
   <div class="px-1 pb-2">
     <input
       type="search"
-      class="min-h-10 w-full rounded-md border border-border bg-card px-2.5 text-xs text-foreground placeholder:text-muted-foreground"
+      class="min-h-11 w-full rounded-md bg-muted px-2.5 text-xs text-foreground placeholder:text-muted-foreground"
       placeholder="Cari komponen..."
       aria-label="Cari komponen"
       bind:value={filter}
@@ -81,7 +81,7 @@
   {:else}
     {#each filteredComponents as item}
       <a
-        class="block min-h-9 rounded-md px-2.5 py-2 text-sm font-medium no-underline {active === item.slug
+        class="block min-h-11 rounded-md px-2.5 py-3 text-sm font-medium no-underline {active === item.slug
           ? 'bg-accent text-accent-foreground'
           : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
         href="/components/{item.slug}"

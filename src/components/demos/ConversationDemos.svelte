@@ -6,7 +6,7 @@
   let p = $derived(getPreset(preset));
 
   let messages = $state([
-    { id: 1, sender: "sistem", text: "Tema Kantor (Super Backoffice) berhasil dimuat." },
+    { id: 1, sender: "sistem", text: "Tema Reading Book Tracker berhasil dimuat pada contoh." },
     { id: 2, sender: "pengguna", text: "Terapkan gaya Terstruktur untuk tabel data." },
     { id: 3, sender: "sistem", text: "Gaya Terstruktur aktif pada seluruh pratinjau komponen." },
   ]);
@@ -28,7 +28,7 @@
       Halo! Pilih tema proyek di header untuk mencoba warna asli tiap proyek.
     </div>
     <div class="ml-auto w-fit max-w-[85%] rounded-lg bg-brand-strong px-4 py-3 text-sm text-brand-strong-foreground">
-      Siap, saya pakai tema Kantor untuk Super Backoffice.
+      Siap, saya pakai tema Reading Book Tracker.
     </div>
   </div>
 

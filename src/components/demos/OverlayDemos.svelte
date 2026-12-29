@@ -166,7 +166,7 @@
       <div class="mt-2 w-72 {p.panel} p-4 shadow-lg">
         <p class="font-bold text-foreground">Syifa Design System</p>
         <p class="mt-1 text-xs leading-6 text-muted-foreground">
-          Satu sistem komponen untuk Portofolio Astro, Super Backoffice, dan Qori Tilawah.
+          Satu sistem komponen untuk Portofolio, Reading Book Tracker, dan Qori Tilawah.
         </p>
       </div>
     {/if}

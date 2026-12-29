@@ -2,7 +2,7 @@ export const STYLE_PRESETS = [
   {
     id: "minimal",
     label: "Minimal",
-    tagline: "Border tegas dan bersih, cocok untuk sebagian besar halaman",
+    tagline: "Garis seperlunya untuk memisahkan kontrol dan isi",
     recommendedFor: "Portofolio & aplikasi umum",
     control: "rounded-md border border-border",
     card: "rounded-lg border border-border bg-card",
@@ -25,7 +25,7 @@ export const STYLE_PRESETS = [
   {
     id: "elevated",
     label: "Drop Shadow",
-    tagline: "Bayangan lembut melayang untuk menonjolkan kartu, tombol, dan input",
+    tagline: "Bayangan untuk panel yang perlu tampil di atas permukaan",
     recommendedFor: "Landing page & kartu sorotan",
     control: "rounded-lg border border-border/60 shadow-md",
     card: "rounded-xl border border-border/50 bg-card shadow-lg",
@@ -72,7 +72,7 @@ export const STYLE_PRESETS = [
     id: "compact",
     label: "Terstruktur",
     tagline: "Sudut lebih tegas dan kompak untuk formulir atau tabel padat",
-    recommendedFor: "Super Backoffice & dashboard operasional",
+    recommendedFor: "Formulir & dashboard operasional",
     control: "rounded border border-border",
     card: "rounded-md border border-border bg-card",
     panel: "rounded-lg border border-border bg-card",
@@ -117,5 +117,12 @@ export const STYLE_PRESETS = [
 ];
 
 export function getPreset(id) {
-  return STYLE_PRESETS.find((p) => p.id === id) ?? STYLE_PRESETS[0];
+  const preset = STYLE_PRESETS.find((p) => p.id === id) ?? STYLE_PRESETS[0];
+  // Bentuk kontrol konsisten di seluruh preset, tanpa tombol kapsul.
+  return Object.fromEntries(Object.entries(preset).map(([key, value]) => [
+    key,
+    /^(btn|input|control)/.test(key)
+      ? value.replace(/\brounded(?:-(?:md|lg|xl|2xl|3xl|full))?(?![-\w])/g, 'rounded-md')
+      : value,
+  ]));
 }

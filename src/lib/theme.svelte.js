@@ -4,9 +4,9 @@ const PRESET_KEY = "syifa-style-preset";
 
 export const PROJECT_THEMES = [
   { id: "syifa", label: "Syifa (Dasar)", font: "Poppins", source: "Token dasar" },
-  { id: "portofolio", label: "Portofolio", font: "DM Sans & Poppins", source: "web-portofolio-astro" },
-  { id: "kantor", label: "Kantor", font: "Montserrat", source: "super-backoffice" },
-  { id: "qori-tilawah", label: "Qori Tilawah", font: "Playfair & Plus Jakarta", source: "qori_tilawah" },
+  { id: "portofolio", label: "Portofolio", font: "Poppins", source: "web-portofolio-astro" },
+  { id: "reading-book-tracker", label: "Reading Book Tracker", font: "Poppins", source: "reading_book_frontend" },
+  { id: "qori-tilawah", label: "Qori Tilawah", font: "Poppins", source: "qori_tilawah" },
 ];
 
 function detectDark() {
@@ -30,7 +30,7 @@ function readStorage(key, fallback, allowed) {
 class ThemeStore {
   isDark = $state(detectDark());
   project = $state(
-    readStorage(PROJECT_KEY, "syifa", ["syifa", "portofolio", "kantor", "qori-tilawah"])
+    readStorage(PROJECT_KEY, "syifa", PROJECT_THEMES.map(({ id }) => id))
   );
   preset = $state(
     readStorage(PRESET_KEY, "minimal", ["minimal", "elevated", "soft", "compact", "ring"])
@@ -54,6 +54,7 @@ class ThemeStore {
   }
 
   setProject(id) {
+    if (!PROJECT_THEMES.some((project) => project.id === id)) return;
     this.project = id;
     try {
       localStorage.setItem(PROJECT_KEY, id);

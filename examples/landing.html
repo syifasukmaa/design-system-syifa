@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Contoh navbar landing dengan struktur portofolio Syifa.">
+  <title>Contoh navbar landing | Syifa Design System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = localStorage.getItem('syifa-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+</head>
+<body class="min-w-0 bg-background font-sans text-foreground">
+  <div id="app"></div>
+  <script type="module" src="/src/examples/landing.js"></script>
+</body>
+</html>

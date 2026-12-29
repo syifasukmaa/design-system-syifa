@@ -7,18 +7,36 @@ import LayoutDisclosureDemos from "../components/demos/LayoutDisclosureDemos.sve
 import ContentMediaDemos from "../components/demos/ContentMediaDemos.svelte";
 import ConversationDemos from "../components/demos/ConversationDemos.svelte";
 import { getPreset } from "./variants.js";
+import CheckboxDemo from "../components/examples/CheckboxDemo.svelte";
+import checkboxSource from "../components/examples/CheckboxDemo.svelte?raw";
+import SwitchDemo from "../components/examples/SwitchDemo.svelte";
+import switchSource from "../components/examples/SwitchDemo.svelte?raw";
+import NavbarDemo from "../components/examples/NavbarDemo.svelte";
+import navbarSource from "../components/examples/NavbarDemo.svelte?raw";
+import FooterDemo from "../components/examples/FooterDemo.svelte";
+import footerSource from "../components/examples/FooterDemo.svelte?raw";
+import actionSource from "../components/demos/ActionNavigationDemos.svelte?raw";
+import formSource from "../components/demos/FormInputDemos.svelte?raw";
+import selectSource from "../components/demos/SelectDateDemos.svelte?raw";
+import overlaySource from "../components/demos/OverlayDemos.svelte?raw";
+import feedbackSource from "../components/demos/FeedbackDataDemos.svelte?raw";
+import layoutSource from "../components/demos/LayoutDisclosureDemos.svelte?raw";
+import contentSource from "../components/demos/ContentMediaDemos.svelte?raw";
+import conversationSource from "../components/demos/ConversationDemos.svelte?raw";
+import iconSource from "../components/ui/Icon.svelte?raw";
+import { ICON_MAP } from "./icons.js";
 
 import qoriCssRaw from "../themes/qori-tilawah.css?raw";
 import portofolioCssRaw from "../themes/portofolio.css?raw";
-import kantorCssRaw from "../themes/kantor.css?raw";
+import readingBookCssRaw from "../themes/reading-book-tracker.css?raw";
 
 export const qoriCss = qoriCssRaw.trim();
 export const portofolioCss = portofolioCssRaw.trim();
-export const kantorCss = kantorCssRaw.trim();
+export const readingBookCss = readingBookCssRaw.trim();
 
 export const projectLinks = [
   { slug: "portofolio", label: "Portofolio (Astro)" },
-  { slug: "kantor", label: "Kantor (Super Backoffice)" },
+  { slug: "reading-book-tracker", label: "Reading Book Tracker" },
   { slug: "qori-tilawah", label: "Qori Tilawah" },
 ];
 
@@ -38,7 +56,7 @@ const RAW_COMPONENTS = [
   { slug: "card", label: "Card", group: LayoutDisclosureDemos, summary: "Wadah informasi dasar dan kartu metrik lintas proyek." },
   { slug: "carousel", label: "Carousel", group: LayoutDisclosureDemos, summary: "Penampil slide bergantian dengan kontrol navigasi jelas." },
   { slug: "chart", label: "Chart", group: FeedbackDataDemos, summary: "Visualisasi data sederhana berbasis token warna tema aktif." },
-  { slug: "checkbox", label: "Checkbox", group: FormInputDemos, summary: "Pilihan ganda dengan target sentuh nyaman dan label jelas." },
+  { slug: "checkbox", label: "Checkbox", group: CheckboxDemo, summary: "Kotak lembut dengan tanda centang yang jelas, label, dan target sentuh nyaman." },
   { slug: "code-block", label: "Code Block", group: ContentMediaDemos, summary: "Blok kode monospace dengan tombol salin cepat." },
   { slug: "collapsible", label: "Collapsible", group: LayoutDisclosureDemos, summary: "Panel tunggal yang dapat diperluas atau disembunyikan." },
   { slug: "combobox", label: "Combobox", group: SelectDateDemos, summary: "Input pencarian sekaligus pemilih opsi dari daftar." },
@@ -52,6 +70,7 @@ const RAW_COMPONENTS = [
   { slug: "dropdown-menu", label: "Dropdown Menu", group: OverlayDemos, summary: "Menu daftar aksi yang terbuka dari tombol pemicu." },
   { slug: "empty", label: "Empty", group: FeedbackDataDemos, summary: "Tampilan keadaan kosong dengan penjelasan dan aksi utama." },
   { slug: "field", label: "Field", group: FormInputDemos, summary: "Kombinasi label, input, petunjuk, dan validasi dalam satu kesatuan." },
+  { slug: "footer", label: "Footer", group: FooterDemo, summary: "Penutup halaman khas Syifa: identitas, navigasi ringkas, kembali ke atas, dan hak cipta. Susunannya menyesuaikan desktop, tablet, dan ponsel." },
   { slug: "hover-card", label: "Hover Card", group: OverlayDemos, summary: "Kartu pratinjau ringkas saat pengguna menyorot tautan atau nama." },
   { slug: "input", label: "Input", group: FormInputDemos, summary: "Kolom teks standar dengan fokus keyboard yang jelas." },
   { slug: "input-group", label: "Input Group", group: FormInputDemos, summary: "Input yang digabung dengan awalan atau akhiran teks." },
@@ -64,7 +83,7 @@ const RAW_COMPONENTS = [
   { slug: "message", label: "Message", group: ConversationDemos, summary: "Blok pesan lengkap dengan identitas pengirim dan stempel waktu." },
   { slug: "message-scroller", label: "Message Scroller", group: ConversationDemos, summary: "Area daftar pesan yang otomatis menggulir ke pesan terbaru." },
   { slug: "native-select", label: "Native Select", group: SelectDateDemos, summary: "Elemen select bawaan browser dengan gaya token Syifa." },
-  { slug: "navigation-menu", label: "Navigation Menu", group: ActionNavigationDemos, summary: "Navigasi antar bagian utama dengan panel ringkasan." },
+  { slug: "navigation-menu", label: "Navbar landing", group: NavbarDemo, summary: "Lima tujuan berikon dengan proyek di tengah yang terangkat, mengikuti struktur portofolio Syifa." },
   { slug: "pagination", label: "Pagination", group: ActionNavigationDemos, summary: "Navigasi perpindahan halaman daftar atau tabel." },
   { slug: "popover", label: "Popover", group: OverlayDemos, summary: "Panel mengambang ringan untuk pengaturan atau info tambahan." },
   { slug: "progress", label: "Progress", group: FeedbackDataDemos, summary: "Indikator kemajuan proses dengan angka persentase." },
@@ -79,7 +98,7 @@ const RAW_COMPONENTS = [
   { slug: "skeleton", label: "Skeleton", group: FeedbackDataDemos, summary: "Placeholder pemuatan konten agar tata letak tidak meloncat." },
   { slug: "slider", label: "Slider", group: FormInputDemos, summary: "Penggeser nilai numerik dengan umpan balik langsung." },
   { slug: "spinner", label: "Spinner", group: FeedbackDataDemos, summary: "Indikator proses berjalan untuk tombol maupun halaman." },
-  { slug: "switch", label: "Switch", group: FormInputDemos, summary: "Sakelar hidup/mati yang langsung menerapkan perubahan." },
+  { slug: "switch", label: "Switch", group: SwitchDemo, summary: "Sakelar dengan lintasan membulat, thumb bulat, dan transisi singkat yang mengikuti preferensi gerak." },
   { slug: "table", label: "Table", group: FeedbackDataDemos, summary: "Tabel dasar dengan pembungkus gulir horizontal untuk ponsel." },
   { slug: "tabs", label: "Tabs", group: ActionNavigationDemos, summary: "Perpindahan panel konten dalam satu ruang yang sama." },
   { slug: "textarea", label: "Textarea", group: FormInputDemos, summary: "Kolom teks multibaris dengan penghitung karakter." },
@@ -107,29 +126,31 @@ export const componentPages = Object.fromEntries(
 
 export function getComponentSnippet(slug, presetId) {
   const p = getPreset(presetId);
-  const title = componentPages[slug]?.title ?? slug;
-  return `<script>
-  // ${title} — Preset: ${p.label} (Syifa Design System · Svelte 5)
-  // Pastikan @import "./syifa.css" dan file tema proyek sudah dimuat.
-  let active = $state(false);
-</script>
+  const standalone = { checkbox: checkboxSource, switch: switchSource, "navigation-menu": navbarSource, footer: footerSource };
+  if (standalone[slug]) return standalone[slug].trim();
+  const sources = new Map([
+    [ActionNavigationDemos, actionSource], [FormInputDemos, formSource],
+    [SelectDateDemos, selectSource], [OverlayDemos, overlaySource],
+    [FeedbackDataDemos, feedbackSource], [LayoutDisclosureDemos, layoutSource],
+    [ContentMediaDemos, contentSource], [ConversationDemos, conversationSource],
+  ]);
+  const source = sources.get(componentPages[slug].DemoGroup);
+  const scriptEnd = source.indexOf('</script>') + '</script>'.length;
+  const branches = [...source.matchAll(/^\{(?:#if|:else if) slug === "([^"]+)"\}/gm)];
+  const index = branches.findIndex((branch) => branch[1] === slug);
+  const branch = branches[index];
+  const markup = source.slice(branch.index + branch[0].length, branches[index + 1]?.index ?? source.lastIndexOf('{/if}'));
+  return `${source.slice(0, scriptEnd)}\n${markup}`
+    .replace('"../ui/Icon.svelte"', '"./Icon.svelte"')
+    .replace('import { getPreset } from "../../lib/variants.js";', `const getPreset = () => (${JSON.stringify(p, null, 2)});`)
+    .replace('let { slug, preset = "minimal" } = $props();', `let { slug = "${slug}", preset = "${presetId}" } = $props();`)
+    .trim();
+}
 
-<!-- Kelas dasar preset ${p.label} -->
-<div class="${p.card} p-5 text-foreground">
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <div>
-      <p class="text-xs font-bold uppercase tracking-widest text-brand">${title}</p>
-      <p class="mt-1 text-sm text-muted-foreground">
-        Gaya ${p.label} (${p.recommendedFor}).
-      </p>
-    </div>
-    <button
-      type="button"
-      class="${p.btnPrimary}"
-      onclick={() => (active = !active)}
-    >
-      {active ? "Aktif" : "Coba ${title}"}
-    </button>
-  </div>
-</div>`;
+export function getComponentDependencies(slug, presetId) {
+  if (!getComponentSnippet(slug, presetId).includes('import Icon')) return [];
+  return [{
+    name: "Icon.svelte",
+    code: iconSource.replace('import { ICON_MAP } from "../../lib/icons.js";', `const ICON_MAP = ${JSON.stringify(ICON_MAP, null, 2)};`).trim(),
+  }];
 }

@@ -7,8 +7,8 @@
 
   // Select
   let selectOpen = $state(false);
-  let selectedTheme = $state("Kantor (Super Backoffice)");
-  const themeOptions = ["Syifa (Dasar)", "Portofolio (Astro)", "Kantor (Super Backoffice)", "Qori Tilawah"];
+  let selectedTheme = $state("Reading Book Tracker");
+  const themeOptions = ["Syifa (Dasar)", "Portofolio (Astro)", "Reading Book Tracker", "Qori Tilawah"];
 
   // Native select
   let nativeRole = $state("Frontend");

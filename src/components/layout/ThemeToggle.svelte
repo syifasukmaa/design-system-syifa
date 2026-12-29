@@ -3,7 +3,7 @@
 </script>
 
 <button
-  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-card text-foreground hover:bg-muted"
+  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-muted text-foreground hover:bg-accent"
   type="button"
   data-theme-toggle
   aria-label={theme.isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
